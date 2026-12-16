@@ -21,7 +21,7 @@ export const ADS_URL = url(process.env.EXPO_PUBLIC_ADS_CSV_URL, RAW + 'anuncios.
 
 /** Correo que aparece en "Anúnciate aquí" y "Publica tu evento". */
 const mail = process.env.EXPO_PUBLIC_CONTACT_EMAIL ?? '';
-export const CONTACT_EMAIL = mail.includes('@') ? mail : 'anuncios@ejemplo.com';
+export const CONTACT_EMAIL = mail.includes('@') ? mail : 'enriquerivera@hotmail.com';
 
 /** Página de la política de privacidad (GitHub Pages de la carpeta docs/). */
 export const PRIVACY_URL = url(process.env.EXPO_PUBLIC_PRIVACY_URL, 'https://enrique0471.github.io/agenda-panama-app/privacidad.html');

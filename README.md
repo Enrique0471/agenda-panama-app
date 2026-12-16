@@ -31,13 +31,9 @@ En unos minutos estarán en línea:
 - https://enrique0471.github.io/agenda-panama-app/privacidad.html (la exigen Apple y Google)
 - https://enrique0471.github.io/agenda-panama-app/ (página de soporte)
 
-### 3. Poner tu correo de contacto
+### 3. Correo de contacto
 
-Reemplaza `anuncios@ejemplo.com` por tu correo real en dos sitios:
-- en `eas.json` (`EXPO_PUBLIC_CONTACT_EMAIL`);
-- en `docs/privacidad.html` y `docs/index.html`.
-
-También puedes pedirle a Claude que lo haga.
+Ya está configurado: enriquerivera@hotmail.com (en `eas.json`, la app, la política de privacidad y la página de soporte). Si quieres cambiarlo, pídeselo a Claude.
 
 ### 4. Crear la cuenta de estadísticas (gratis)
 
