@@ -30,6 +30,7 @@ Claude sigue estas reglas en cada actualización programada. Puedes editarlas en
 
 - Se borran las filas cuya `fecha_fin` pasó hace más de 30 días.
 - Se mantienen cargados los **feriados nacionales** de los próximos 3 meses, verificados para el año en curso (Carnaval y Viernes Santo cambian de fecha cada año).
+- Se mantienen cargadas las **fiestas religiosas católicas y judías** de los próximos 12 meses (categoría `religion`, ids `rel-…`), sin borrar las que ya están. Pascua/Semana Santa, Ceniza, Pentecostés y Corpus cambian cada año; las judías siguen el calendario hebreo y empiezan al atardecer del día anterior. Verificar fechas antes de agregar las del año siguiente.
 
 ## Antes de publicar
 

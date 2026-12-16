@@ -31,7 +31,7 @@ ev.forEach((r, i) => {
   if (r.enlace && !r.enlace.startsWith('https://')) errors.push(`${line}: enlace debe empezar por https://`);
   if (r.imagen && !r.imagen.startsWith('https://')) errors.push(`${line}: imagen debe empezar por https://`);
   for (const c of ['gratis', 'destacado', 'por_confirmar', 'publicado']) if (r[c] && !/^(si|sí|no)$/i.test(r[c])) errors.push(`${line}: ${c} debe ser si o no`);
-  if (r.categoria !== 'feriado' && !r.enlace) warn.push(`${line}: sin enlace a la fuente`);
+  if (r.categoria !== 'feriado' && r.categoria !== 'religion' && !r.enlace) warn.push(`${line}: sin enlace a la fuente`);
   if (!r.titulo_en) warn.push(`${line}: sin título en inglés`);
 });
 const okEv = ev.map(toEvent).filter(Boolean).length;

@@ -28,3 +28,7 @@ Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 - Panama Jazz Festival 2027 (14–16 ene) · [La Estrella](https://www.laestrella.com.pa/vida-y-cultura/panama-jazz-festival-rendira-homenaje-a-jimmy-maxwell-en-su-24-edicion-LH25005871)
 - Panama Crossroads 2027, Amador (28–30 ene, por confirmar) · [Revista E&N](https://www.revistaeyn.com/ocio/conciertos-2027-toda-la-agenda-para-centroamerica-con-don-omar-a-la-cabeza-HB32889358)
 - Feriados: 20 y 25 dic, 1 y 9 ene.
+
+## 2026-12-16 — Fiestas religiosas
+- Nueva categoría **Religión** (se verá como filtro en la próxima versión de la app; en la versión instalada aparecen como "Otro").
+- Agregadas 21 fiestas católicas y judías de dic 2026 a dic 2027 (fechas calculadas: Pascua 28 mar 2027; calendario hebreo 5787–5788).

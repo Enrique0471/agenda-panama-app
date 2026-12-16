@@ -3,7 +3,7 @@ import type { Category, Lang } from './types';
 export const CATS: Record<Category, [string, string]> = {
   navidad: ['Navidad', 'Christmas'], cultura: ['Cultura', 'Culture'], musica: ['Música', 'Music'],
   gastronomia: ['Gastronomía', 'Food'], naturaleza: ['Naturaleza', 'Nature'], familia: ['Familia', 'Family'],
-  deporte: ['Deporte', 'Sports'], tour: ['Tours', 'Tours'], feriado: ['Feriado', 'Holiday'], otro: ['Otro', 'Other'],
+  deporte: ['Deporte', 'Sports'], tour: ['Tours', 'Tours'], feriado: ['Feriado', 'Holiday'], religion: ['Religión', 'Religion'], otro: ['Otro', 'Other'],
 };
 
 export const ZONES = [
