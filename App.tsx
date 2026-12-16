@@ -1,20 +1,279 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AppState, FlatList, Modal, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View,
+} from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { AdBanner, Btn, Chip, EventCard, mapsUrl, open, Tag } from './src/components/ui';
+import { AD_EVERY, CONTACT_EMAIL } from './src/config';
+import { CATS, pick, STR, ZONES } from './src/i18n';
+import { activeAds, bundled, loadCached, loadFavs, loadLang, refresh, remoteConfigured, saveFavs, saveLang } from './src/lib/data';
+import { parseDay, rangeFor, todayLocal, type When } from './src/lib/dates';
+import { C } from './src/theme';
+import type { Ad, Category, Content, EventItem, Lang } from './src/types';
+
+type Tab = 'agenda' | 'places' | 'saved';
+type Row = { k: string; ev?: EventItem; ad?: Ad; house?: boolean };
+const STALE_MS = 6 * 60 * 60 * 1000; // refrescar al volver a la app si pasaron 6 h
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <Main />
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+function Main() {
+  const [lang, setLang] = useState<Lang>('es');
+  const [content, setContent] = useState<Content>(bundled());
+  const [loading, setLoading] = useState(false);
+  const [offline, setOffline] = useState(false);
+  const [favs, setFavs] = useState<string[]>([]);
+  const [tab, setTab] = useState<Tab>('agenda');
+  const [when, setWhen] = useState<When>('all');
+  const [cat, setCat] = useState<Category | ''>('');
+  const [zone, setZone] = useState('');
+  const [free, setFree] = useState(false);
+  const [q, setQ] = useState('');
+  const [detail, setDetail] = useState<EventItem | null>(null);
+  const t = STR[lang];
+  const contentRef = useRef(content);
+  contentRef.current = content;
+
+  const doRefresh = useCallback(async () => {
+    if (!remoteConfigured()) return;
+    setLoading(true);
+    const next = await refresh(contentRef.current);
+    setOffline(next === contentRef.current);
+    setContent(next);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      const [cached, f, l] = await Promise.all([loadCached(), loadFavs(), loadLang()]);
+      if (cached) setContent(cached);
+      setFavs(f);
+      if (l === 'es' || l === 'en') setLang(l);
+      await doRefresh();
+    })();
+    const sub = AppState.addEventListener('change', st => {
+      const u = contentRef.current.updatedAt;
+      if (st === 'active' && (!u || Date.now() - u > STALE_MS)) doRefresh();
+    });
+    return () => sub.remove();
+  }, [doRefresh]);
+
+  const toggleFav = (id: string) => {
+    const next = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+    setFavs(next);
+    saveFavs(next);
+  };
+  const changeLang = (l: Lang) => { setLang(l); saveLang(l); };
+
+  const events = useMemo(() => {
+    const [a, b] = rangeFor(when);
+    const today = todayLocal();
+    const needle = q.trim().toLowerCase();
+    return content.events
+      .filter(e => {
+        const s = parseDay(e.start), en = parseDay(e.end) ?? s;
+        if (!s || !en || en < today) return false;
+        if (tab === 'saved') return favs.includes(e.id);
+        if (en < a || s > b) return false;
+        if (cat && e.category !== cat) return false;
+        if (zone && e.zone !== zone) return false;
+        if (free && !e.free) return false;
+        if (needle && ![e.title, e.titleEn, e.desc, e.descEn, e.place, e.zone].join(' ').toLowerCase().includes(needle)) return false;
+        return true;
+      })
+      .sort((x, y) => {
+        if (x.featured !== y.featured) return x.featured ? -1 : 1; // destacados primero
+        const xs = Math.max(+parseDay(x.start)!, +today), ys = Math.max(+parseDay(y.start)!, +today);
+        return xs - ys || x.end.localeCompare(y.end);
+      });
+  }, [content.events, when, cat, zone, free, q, tab, favs]);
+
+  const rows: Row[] = useMemo(() => {
+    const ads = activeAds(content.ads);
+    const out: Row[] = [];
+    let n = 0;
+    events.forEach((ev, i) => {
+      out.push({ k: 'e' + ev.id, ev });
+      if (tab === 'agenda' && (i + 1) % AD_EVERY === 0) {
+        out.push(ads.length ? { k: 'a' + i, ad: ads[n++ % ads.length] } : { k: 'h' + i, house: true });
+      }
+    });
+    if (tab === 'agenda' && events.length > 0 && events.length < AD_EVERY) {
+      out.push(ads.length ? { k: 'a-end', ad: ads[0] } : { k: 'h-end', house: true });
+    }
+    return out;
+  }, [events, content.ads, tab]);
+
+  const places = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return content.places.filter(p => (!cat || p.category === cat) && (!zone || p.zone === zone) &&
+      (!needle || [p.title, p.titleEn, p.desc, p.descEn].join(' ').toLowerCase().includes(needle)));
+  }, [content.places, cat, zone, q]);
+
+  const status = offline ? t.offline : content.source === 'bundled' ? t.sample
+    : content.updatedAt ? `${t.updated}: ${new Date(content.updatedAt).toLocaleString(lang === 'es' ? 'es-PA' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' })}` : '';
+
+  const whenOpts: [When, string][] = [['all', t.all], ['today', t.today], ['weekend', t.weekend], ['week', t.week], ['month', t.month]];
+
+  const filters = tab === 'saved' ? undefined : (
+    <View style={st.filters}>
+      <TextInput value={q} onChangeText={setQ} placeholder={t.search} placeholderTextColor={C.mut} style={st.search}
+        clearButtonMode="while-editing" returnKeyType="search" accessibilityLabel={t.search} />
+      {tab === 'agenda' ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips}>
+          {whenOpts.map(([k, v]) => <Chip key={k} label={v} on={when === k} onPress={() => setWhen(k)} />)}
+          <Chip label={t.onlyFree} on={free} red onPress={() => setFree(!free)} />
+        </ScrollView>
+      ) : null}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips}>
+        <Chip label={t.allCats} on={!cat} onPress={() => setCat('')} />
+        {(Object.keys(CATS) as Category[]).filter(k => tab === 'agenda' || k !== 'feriado').map(k =>
+          <Chip key={k} label={CATS[k][lang === 'es' ? 0 : 1]} on={cat === k} onPress={() => setCat(cat === k ? '' : k)} />)}
+      </ScrollView>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips}>
+        <Chip label={t.allZones} on={!zone} onPress={() => setZone('')} />
+        {ZONES.map(z => <Chip key={z} label={z} on={zone === z} onPress={() => setZone(zone === z ? '' : z)} />)}
+      </ScrollView>
+    </View>
+  );
+
+  const footer = (
+    <View style={st.footer}>
+      <Text style={st.footT}>{t.check}</Text>
+      <Pressable onPress={() => open(`mailto:${CONTACT_EMAIL}?subject=Evento`)}><Text style={st.link}>{t.postEvent}</Text></Pressable>
+      <Pressable onPress={() => open(`mailto:${CONTACT_EMAIL}?subject=Publicidad`)}><Text style={st.link}>{t.advertise}</Text></Pressable>
+      <Text style={st.footT}>{CONTACT_EMAIL}</Text>
+    </View>
+  );
+
+  return (
+    <SafeAreaView style={st.root} edges={['top', 'left', 'right']}>
+      <StatusBar style="light" />
+      <View style={st.header}>
+        <View style={{ flex: 1 }}>
+          <Text style={st.h1}>{t.title}</Text>
+          <Text style={st.lead}>{status || t.lead}</Text>
+        </View>
+        <View style={st.lang}>
+          {(['es', 'en'] as Lang[]).map(l => (
+            <Pressable key={l} onPress={() => changeLang(l)} style={[st.langB, lang === l && st.langOn]} accessibilityRole="button">
+              <Text style={[st.langT, lang === l && { color: C.blue }]}>{l.toUpperCase()}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+
+      {tab === 'places' ? (
+        <FlatList
+          data={places}
+          keyExtractor={p => p.id}
+          ListHeaderComponent={filters}
+          ListFooterComponent={footer}
+          contentContainerStyle={st.list}
+          refreshControl={<RefreshControl refreshing={loading} onRefresh={doRefresh} />}
+          ListEmptyComponent={<Text style={st.empty}>{t.empty}</Text>}
+          renderItem={({ item: p }) => (
+            <View style={st.place}>
+              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                <Tag label={CATS[p.category][lang === 'es' ? 0 : 1]} /><Text style={st.meta}>{p.zone}</Text>
+              </View>
+              <Text style={st.h3}>{pick(lang, p.title, p.titleEn)}</Text>
+              {p.desc ? <Text style={st.p}>{pick(lang, p.desc, p.descEn)}</Text> : null}
+              <View style={{ flexDirection: 'row' }}><Btn label={t.directions} onPress={() => open(mapsUrl(p.place))} /></View>
+            </View>
+          )}
+        />
+      ) : (
+        <FlatList
+          data={rows}
+          keyExtractor={r => r.k}
+          ListHeaderComponent={filters}
+          ListFooterComponent={footer}
+          contentContainerStyle={st.list}
+          refreshControl={<RefreshControl refreshing={loading} onRefresh={doRefresh} />}
+          ListEmptyComponent={<Text style={st.empty}>{tab === 'saved' ? t.emptySaved : t.empty}</Text>}
+          renderItem={({ item: r }) =>
+            r.ev ? <EventCard e={r.ev} lang={lang} t={t} fav={favs.includes(r.ev.id)} onFav={() => toggleFav(r.ev!.id)} onOpen={() => setDetail(r.ev!)} />
+              : <AdBanner ad={r.ad} lang={lang} t={t} contact={CONTACT_EMAIL} />}
+        />
+      )}
+
+      <SafeAreaView edges={['bottom']} style={st.tabs}>
+        {([['agenda', t.agenda], ['places', t.places], ['saved', `${t.saved} (${favs.length})`]] as [Tab, string][]).map(([k, v]) => (
+          <Pressable key={k} onPress={() => setTab(k)} style={st.tab} accessibilityRole="tab" accessibilityState={{ selected: tab === k }}>
+            <View style={[st.tabBar, tab === k && { backgroundColor: C.red }]} />
+            <Text style={[st.tabT, tab === k && { color: C.blue, fontWeight: '800' }]}>{v}</Text>
+          </Pressable>
+        ))}
+      </SafeAreaView>
+
+      <Modal visible={!!detail} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setDetail(null)}>
+        {detail ? (
+          <SafeAreaView style={{ flex: 1, backgroundColor: C.white }}>
+            <ScrollView contentContainerStyle={{ padding: 20, gap: 12 }}>
+              <View style={st.tagsRow}>
+                {detail.featured ? <Tag label={t.featured} kind="gold" /> : null}
+                <Tag label={CATS[detail.category][lang === 'es' ? 0 : 1]} />
+                {detail.free ? <Tag label={t.free} kind="free" /> : detail.price ? <Tag label={detail.price} /> : null}
+                {detail.tbc ? <Tag label={t.tbc} /> : null}
+              </View>
+              <Text style={st.dh}>{pick(lang, detail.title, detail.titleEn)}</Text>
+              <Text style={st.meta}>{[fmtRange(detail, t), detail.time, detail.place, detail.zone].filter(Boolean).join(' · ')}</Text>
+              {detail.desc ? <Text style={st.p}>{pick(lang, detail.desc, detail.descEn)}</Text> : null}
+              <View style={st.tagsRow}>
+                <Btn label={favs.includes(detail.id) ? t.unsave : t.save} on={favs.includes(detail.id)} onPress={() => toggleFav(detail.id)} />
+                {detail.place && detail.place !== 'Nacional' ? <Btn label={t.directions} onPress={() => open(mapsUrl(detail.place))} /> : null}
+                {detail.url ? <Btn label={t.info} onPress={() => open(detail.url)} /> : null}
+                <Btn label={t.share} onPress={() => Share.share({ message: [pick(lang, detail.title, detail.titleEn), fmtRange(detail, t), detail.place, detail.url].filter(Boolean).join('\n') }).catch(() => {})} />
+              </View>
+              <Text style={st.footT}>{t.check}</Text>
+              <Btn label={t.close} onPress={() => setDetail(null)} />
+            </ScrollView>
+          </SafeAreaView>
+        ) : null}
+      </Modal>
+    </SafeAreaView>
+  );
+}
+
+function fmtRange(e: EventItem, t: (typeof STR)['es']) {
+  const a = parseDay(e.start)!, b = parseDay(e.end) ?? a;
+  const f = (d: Date) => `${t.days[d.getDay()]} ${d.getDate()} ${t.mons[d.getMonth()]} ${d.getFullYear()}`;
+  return +a === +b ? f(a) : `${f(a)} – ${f(b)}`;
+}
+
+const st = StyleSheet.create({
+  root: { flex: 1, backgroundColor: C.blue },
+  header: { backgroundColor: C.blue, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 14, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  h1: { color: C.white, fontSize: 28, fontWeight: '800', lineHeight: 32 },
+  lead: { color: '#dbe7f7', fontSize: 14, marginTop: 4 },
+  lang: { flexDirection: 'row', borderWidth: 1.5, borderColor: '#ffffff80', borderRadius: 999, overflow: 'hidden' },
+  langB: { minHeight: 40, paddingHorizontal: 14, justifyContent: 'center' },
+  langOn: { backgroundColor: C.white },
+  langT: { color: C.white, fontWeight: '700' },
+  list: { padding: 16, backgroundColor: C.white, flexGrow: 1 },
+  filters: { gap: 10, marginBottom: 16 },
+  search: { minHeight: 46, borderWidth: 1.5, borderColor: C.line, borderRadius: 10, paddingHorizontal: 14, fontSize: 16, color: C.ink, backgroundColor: C.white },
+  chips: { paddingRight: 16 },
+  empty: { textAlign: 'center', color: C.mut, padding: 32, borderWidth: 1.5, borderStyle: 'dashed', borderColor: C.line, borderRadius: 14 },
+  place: { backgroundColor: C.soft, borderRadius: 14, padding: 16, gap: 6, marginBottom: 14 },
+  h3: { fontSize: 19, fontWeight: '700', color: C.ink },
+  meta: { fontSize: 14, color: C.mut },
+  p: { fontSize: 16, color: C.ink, lineHeight: 23 },
+  footer: { paddingVertical: 24, gap: 10, alignItems: 'center' },
+  footT: { fontSize: 13, color: C.mut, textAlign: 'center' },
+  link: { fontSize: 16, color: C.blue, fontWeight: '700', paddingVertical: 6 },
+  tabs: { flexDirection: 'row', backgroundColor: C.white, borderTopWidth: 1, borderTopColor: C.line },
+  tab: { flex: 1, alignItems: 'center', paddingBottom: 10, minHeight: 52 },
+  tabBar: { height: 3, width: '60%', marginBottom: 8, borderRadius: 2 },
+  tabT: { fontSize: 15, color: C.mut, fontWeight: '600' },
+  tagsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  dh: { fontSize: 28, fontWeight: '800', color: C.ink, lineHeight: 32 },
 });

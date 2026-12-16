@@ -1,0 +1,26 @@
+{
+  "cli": {
+    "appVersionSource": "local"
+  },
+  "build": {
+    "base": {
+      "env": {
+        "EXPO_PUBLIC_EVENTS_CSV_URL": "PEGA_AQUI_EL_ENLACE_CSV_DE_LA_PESTANA_EVENTOS",
+        "EXPO_PUBLIC_PLACES_CSV_URL": "PEGA_AQUI_EL_ENLACE_CSV_DE_LA_PESTANA_LUGARES",
+        "EXPO_PUBLIC_ADS_CSV_URL": "PEGA_AQUI_EL_ENLACE_CSV_DE_LA_PESTANA_ANUNCIOS",
+        "EXPO_PUBLIC_CONTACT_EMAIL": "PEGA_AQUI_TU_CORREO_DE_CONTACTO"
+      }
+    },
+    "preview": {
+      "extends": "base",
+      "distribution": "internal",
+      "android": { "buildType": "apk" }
+    },
+    "production": {
+      "extends": "base"
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

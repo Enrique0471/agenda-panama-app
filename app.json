@@ -1,19 +1,26 @@
 {
   "expo": {
-    "name": "agenda-panama-app",
-    "slug": "agenda-panama-app",
+    "name": "Agenda Panamá",
+    "slug": "agenda-panama",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#0a4fa3",
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "com.agendapanama.app",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.agendapanama.app",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0a4fa3",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false

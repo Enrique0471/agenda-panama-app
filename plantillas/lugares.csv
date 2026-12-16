@@ -1,0 +1,13 @@
+id,titulo,titulo_en,descripcion,descripcion_en,zona,categoria,lugar
+miraflores,Esclusas de Miraflores,Miraflores Locks,Mira el paso de los barcos por el Canal desde las terrazas del centro de visitantes.,Watch ships cross the Canal from the visitor center terraces.,Canal / Miraflores,tour,Centro de Visitantes de Miraflores
+casco,Casco Antiguo,Casco Antiguo (Old Town),"Barrio Patrimonio de la Humanidad: plazas, iglesias, rooftops y vida nocturna.","UNESCO World Heritage quarter: plazas, churches, rooftops and nightlife.",Casco Antiguo,cultura,"Casco Antiguo, Panamá"
+biomuseo,Biomuseo,Biomuseo,Museo de biodiversidad en el edificio diseñado por Frank Gehry.,Biodiversity museum in the Frank Gehry–designed building.,Calzada de Amador,cultura,"Biomuseo, Panamá"
+viejo,Panamá Viejo,Panamá Viejo ruins,"Ruinas de la primera ciudad de Panamá, con museo y la torre de la catedral.","Ruins of the original city, with a museum and the cathedral tower.",Panamá Viejo,cultura,"Panamá Viejo, sitio arqueológico"
+metropolitano,Parque Natural Metropolitano,Metropolitan Natural Park,"Bosque tropical dentro de la ciudad, senderos y mirador.","Rainforest inside the city, with trails and a lookout.",Otra,naturaleza,"Parque Natural Metropolitano, Panamá"
+ancon,Cerro Ancón,Ancon Hill,"Subida a pie hasta la gran bandera, con vista al Canal y a la ciudad.",Walk up to the giant flag for views of the Canal and the city.,Ancón,naturaleza,"Cerro Ancón, Panamá"
+cinta,Cinta Costera,Cinta Costera bayfront,"Paseo frente a la bahía para caminar, correr o pedalear.","Bayfront promenade for walking, running or cycling.",Cinta Costera,deporte,"Cinta Costera, Panamá"
+amador,Calzada de Amador,Amador Causeway,"Alquiler de bicicletas, restaurantes y vistas de los barcos que esperan el Canal.","Bike rentals, restaurants and views of ships waiting for the Canal.",Calzada de Amador,deporte,"Calzada de Amador, Panamá"
+mariscos,Mercado de Mariscos,Seafood Market,Ceviche y pescado fresco junto al mar.,Ceviche and fresh fish by the sea.,Casco Antiguo,gastronomia,"Mercado de Mariscos, Panamá"
+museocanal,Museo del Canal,Panama Canal Museum,La historia del Canal en la Plaza de la Independencia.,The story of the Canal on Independence Plaza.,Casco Antiguo,cultura,"Museo del Canal, Plaza de la Independencia"
+pueblito,Mi Pueblito,Mi Pueblito,Réplicas de pueblos tradicionales panameños y artesanía.,Replicas of traditional Panamanian villages and crafts.,Ancón,cultura,"Mi Pueblito, Panamá"
+mac,MAC Panamá,Museum of Contemporary Art,Arte panameño y latinoamericano en Ancón.,Panamanian and Latin American art in Ancón.,Ancón,cultura,"Museo de Arte Contemporáneo, Panamá"
