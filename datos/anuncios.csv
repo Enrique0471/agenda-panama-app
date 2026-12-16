@@ -1,2 +1,3 @@
 id,anunciante,texto,texto_en,imagen,enlace,desde,hasta,activo
 ejemplo,EJEMPLO - borra esta fila,Tu mensaje publicitario aquí,Your ad message here,,https://www.ejemplo.com,2027-01-01,2027-01-31,no
+mh-italian-gold,MH Italian Gold,Joyería en oro italiano desde 1998. Piezas hechas para toda la vida. ¡Escríbenos por WhatsApp!,Italian gold jewelry since 1998. Pieces made to last a lifetime. Message us on WhatsApp!,https://raw.githubusercontent.com/Enrique0471/agenda-panama-app/main/datos/img/mh-italian-gold.jpg,https://wa.me/19547022628,2026-12-16,2027-01-31,si
