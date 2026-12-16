@@ -27,7 +27,7 @@ const es = {
   mons: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
 };
 const en: typeof es = {
-  title: 'Things to do in Panama', lead: 'Events and places in Panama City',
+  title: 'Things to do in Panama 🇵🇦', lead: 'Events and places in Panama City',
   search: 'Search activity or place', agenda: 'Agenda', places: 'Places', saved: 'Saved',
   all: 'All', today: 'Today', weekend: 'Weekend', week: '7 days', month: 'This month',
   free: 'Free', onlyFree: 'Free only', allZones: 'All areas', allCats: 'All',
