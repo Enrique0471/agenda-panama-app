@@ -32,3 +32,7 @@ Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 ## 2026-12-16 — Fiestas religiosas
 - Nueva categoría **Religión** (se verá como filtro en la próxima versión de la app; en la versión instalada aparecen como "Otro").
 - Agregadas 21 fiestas católicas y judías de dic 2026 a dic 2027 (fechas calculadas: Pascua 28 mar 2027; calendario hebreo 5787–5788).
+
+## 2026-12-16 — Ferias, folclore y BBQ Fest
+- 19 ferias y festivales del interior para 2027 (Calendario Nacional de Ferias del MIDA, folclore: Mil Polleras, Mejorana, Manito, Toro Guapo, Corpus de La Villa, Santa Librada, Grito de La Villa) y BBQ Fest Panamá 2027 (23–24 ene, Costa Verde, La Chorrera).
+- Los que aún no tienen fecha oficial 2027 van con por_confirmar=si: hay que confirmarlos en las próximas actualizaciones.
