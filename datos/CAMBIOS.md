@@ -45,3 +45,7 @@ Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 - Columna nueva `fondo` en eventos.csv: nombre de una imagen de datos/img/fondos/ (sin .jpg) o una URL https. Vacía = fondo de su categoría.
 - 24 fondos temáticos en datos/img/fondos/.
 - Zona "Otra" renombrada a "Provincias" (eventos del interior).
+
+## 2026-12-16 — Conciertos, deportes, gastronomía, congresos y tours
+- 11 eventos nuevos (Shakira, Paulo Londra, Gilberto Santa Rosa, Don Omar, IRONMAN 70.3, Maratón de la Ciudad, Burger Week, ExpoLatam, ACOBIR, Expocomer, Latin Tyre).
+- Categoría nueva **Congresos y expos**; 7 lugares de tours y paseos.

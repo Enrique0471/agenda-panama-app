@@ -2,7 +2,7 @@ export type Lang = 'es' | 'en';
 
 export type Category =
   | 'navidad' | 'cultura' | 'musica' | 'gastronomia' | 'naturaleza'
-  | 'familia' | 'deporte' | 'tour' | 'feriado' | 'religion' | 'otro';
+  | 'familia' | 'deporte' | 'tour' | 'feriado' | 'religion' | 'congresos' | 'otro';
 
 export interface EventItem {
   id: string;

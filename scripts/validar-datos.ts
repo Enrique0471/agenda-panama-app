@@ -36,7 +36,7 @@ ev.forEach((r, i) => {
   const fondo = (r.fondo ?? '').trim();
   if (fondo && !/^https:\/\//.test(fondo) && !existsSync(new URL(`../datos/img/fondos/${fondo}.jpg`, import.meta.url)))
     errors.push(`${line}: fondo "${fondo}" no existe en datos/img/fondos/`);
-  if (r.categoria !== 'feriado' && r.categoria !== 'religion' && !r.enlace) warn.push(`${line}: sin enlace a la fuente`);
+  if (r.categoria !== 'feriado' && r.categoria !== 'religion' && !r.enlace && r.categoria !== 'tour') warn.push(`${line}: sin enlace a la fuente`);
   if (!r.titulo_en) warn.push(`${line}: sin título en inglés`);
 });
 const okEv = ev.map(toEvent).filter(Boolean).length;
