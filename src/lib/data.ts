@@ -17,10 +17,11 @@ const cat = (v?: string): Category => {
 const bgUrl = (v?: string) => {
   const t = (v ?? '').trim();
   if (!t) return undefined;
-  return https(t) ?? (/^[a-z0-9-]+$/i.test(t) ? `${BG_BASE}${t}.jpg` : undefined);
+  return https(t) ?? (/^[a-z0-9-]+$/i.test(t) ? `${BG_BASE}${t}.jpg${BG_V}` : undefined);
 };
 /** Fondo de una tarjeta: el de la fila, o el de su categoría. */
-export const bgFor = (e: EventItem) => e.bg ?? `${BG_BASE}${e.category}.jpg`;
+const BG_V = '?v=2'; // súbelo si se reemplazan las imágenes, para que los teléfonos no usen la copia vieja
+export const bgFor = (e: EventItem) => e.bg ?? `${BG_BASE}${e.category}.jpg${BG_V}`;
 const day = (v?: string) => { const d = parseDay(v); return d ? isoDay(d) : ''; };
 
 /** Fila de la pestaña "eventos" → EventItem. Filas sin título o fecha, o con publicado=no, se ignoran. */
