@@ -1,0 +1,38 @@
+# Reglas de la actualización automática de la agenda
+
+Claude sigue estas reglas en cada actualización programada. Puedes editarlas en GitHub: la próxima actualización usará la versión nueva.
+
+## Qué se actualiza
+
+- **`eventos.csv`:** sí. Claude agrega, corrige y retira eventos.
+- **`lugares.csv`:** solo si un lugar cierra de forma permanente o cambia de nombre.
+- **`anuncios.csv`:** **nunca**. Es tuyo: ahí van los anunciantes que te pagan.
+- **Columna `destacado`:** **nunca se pone en `si`**. Los destacados son pagados y solo los marcas tú. Si ya está en `si`, se deja como está.
+
+## Qué eventos entran
+
+1. Ocurren en la ciudad de Panamá o su área metropolitana, entre hoy y **6 semanas** adelante.
+2. Tienen al menos **una fuente publicada** con la fecha del año correcto: Alcaldía de Panamá, Ministerio de Cultura, Autoridad de Turismo, Ciudad del Saber, Teatro Nacional, Ateneo, sitios oficiales de festivales o venta de boletos, y medios (La Prensa, La Estrella de Panamá, Telemetro, TVN, Panamá América). El enlace a la fuente va en `enlace`.
+3. Una nota de un año anterior **no sirve** como prueba de la fecha de este año, aunque el evento se repita cada año.
+4. Si la hora, el lugar exacto o la fecha no están confirmados, o si dos fuentes no coinciden, se usa la fuente oficial y se pone `por_confirmar = si`.
+5. Se da prioridad a lo que le sirve a turistas y familias: festivales, conciertos grandes, teatro, ferias, gastronomía, actividades gratuitas, deportes masivos (maratones, carreras) y feriados.
+6. Se omite la publicidad disfrazada, los eventos privados y las fiestas de discoteca sin fuente fiable.
+
+## Cómo se escribe cada fila
+
+- `id`: corto, en minúsculas y sin espacios (`jazz-2027`, `carnaval-2027`). **Nunca se cambia el id de un evento existente**, porque los favoritos de los usuarios dependen de él.
+- Títulos y descripciones en **español e inglés**. La descripción tiene una o dos frases, sin inventar detalles que no estén en la fuente.
+- Fechas en formato `AAAA-MM-DD`. Zona y categoría, solo de las listas válidas (el validador las muestra si te equivocas).
+- `gratis = si` solo si la fuente dice que es gratuito.
+- `publicado = si`.
+
+## Limpieza
+
+- Se borran las filas cuya `fecha_fin` pasó hace más de 30 días.
+- Se mantienen cargados los **feriados nacionales** de los próximos 3 meses, verificados para el año en curso (Carnaval y Viernes Santo cambian de fecha cada año).
+
+## Antes de publicar
+
+1. `npm run validar` debe terminar en `OK`.
+2. Se agrega una entrada al inicio de `datos/CAMBIOS.md` con la fecha y las listas de eventos agregados, corregidos y retirados, cada uno con su fuente.
+3. Commit en `main` con el mensaje `Agenda: actualización AAAA-MM-DD`, y push.

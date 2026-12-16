@@ -1,5 +1,6 @@
 import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { CATS, pick, type Strings } from '../i18n';
+import { track } from '../lib/analytics';
 import { parseDay, todayLocal } from '../lib/dates';
 import { C } from '../theme';
 import type { Ad, EventItem, Lang } from '../types';
@@ -31,8 +32,8 @@ export function Btn({ label, onPress, on }: { label: string; onPress: () => void
   );
 }
 
-export function EventCard({ e, lang, t, fav, onFav, onOpen }: {
-  e: EventItem; lang: Lang; t: Strings; fav: boolean; onFav: () => void; onOpen: () => void;
+export function EventCard({ e, lang, t, fav, onFav, onOpen, onDirections }: {
+  e: EventItem; lang: Lang; t: Strings; fav: boolean; onFav: () => void; onOpen: () => void; onDirections?: () => void;
 }) {
   const today = todayLocal();
   const s0 = parseDay(e.start)!, s1 = parseDay(e.end) ?? s0;
@@ -62,7 +63,7 @@ export function EventCard({ e, lang, t, fav, onFav, onOpen }: {
         </View>
         <View style={s.acts}>
           <Btn label={fav ? t.unsave : t.save} on={fav} onPress={onFav} />
-          {e.place && e.place !== 'Nacional' ? <Btn label={t.directions} onPress={() => open(mapsUrl(e.place))} /> : null}
+          {e.place && e.place !== 'Nacional' ? <Btn label={t.directions} onPress={() => { onDirections?.(); open(mapsUrl(e.place)); }} /> : null}
         </View>
       </View>
     </Pressable>
@@ -73,7 +74,7 @@ export function EventCard({ e, lang, t, fav, onFav, onOpen }: {
 export function AdBanner({ ad, lang, t, contact }: { ad?: Ad; lang: Lang; t: Strings; contact: string }) {
   if (!ad) {
     return (
-      <Pressable style={[s.ad, s.house]} onPress={() => open(`mailto:${contact}?subject=Publicidad`)} accessibilityRole="link">
+      <Pressable style={[s.ad, s.house]} onPress={() => { track('house_ad_click'); open(`mailto:${contact}?subject=Publicidad`); }} accessibilityRole="link">
         <Text style={s.adLbl}>{t.sponsored}</Text>
         <Text style={s.houseT}>{t.advertise}</Text>
         <Text style={s.meta}>{t.contactUs} {contact}</Text>
@@ -81,7 +82,7 @@ export function AdBanner({ ad, lang, t, contact }: { ad?: Ad; lang: Lang; t: Str
     );
   }
   return (
-    <Pressable style={s.ad} onPress={() => open(ad.url)} accessibilityRole="link">
+    <Pressable style={s.ad} onPress={() => { track('ad_click', { ad_id: ad.id, advertiser: ad.advertiser }); open(ad.url); }} accessibilityRole="link">
       <Text style={s.adLbl}>{t.sponsored} · {ad.advertiser}</Text>
       {ad.image ? <Image source={{ uri: ad.image }} style={s.adImg} resizeMode="cover" /> : null}
       {ad.text ? <Text style={s.adT}>{pick(lang, ad.text, ad.textEn)}</Text> : null}

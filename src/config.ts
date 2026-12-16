@@ -1,22 +1,37 @@
 /**
  * De dónde descarga la app sus datos.
  *
- * Publica cada pestaña de tu hoja de Google Sheets como CSV
- * (Archivo → Compartir → Publicar en la web → pestaña → CSV) y pega aquí los enlaces,
- * o defínelos como variables EXPO_PUBLIC_* en eas.json / .env.
+ * Por defecto lee los archivos de la carpeta `datos/` de este repositorio en GitHub
+ * (el repositorio debe ser público para que los teléfonos puedan leerlos).
+ * La actualización automática edita esos archivos; también puedes editarlos tú en github.com.
  *
- * Si un enlace está vacío o falla, la app usa la última copia guardada en el teléfono
- * y, si no hay ninguna, los datos de ejemplo incluidos en la app.
+ * Para usar otra fuente (por ejemplo una hoja de Google Sheets publicada como CSV),
+ * define las variables EXPO_PUBLIC_* en eas.json o en .env.
+ *
+ * Si la descarga falla, la app usa la última copia guardada en el teléfono
+ * y, si no hay ninguna, los datos incluidos en la app.
  */
-// Un valor que no empieza con https:// (por ejemplo el texto PEGA_AQUI... de eas.json) se ignora.
-const url = (v?: string) => (v && /^(https:\/\/|\/)/.test(v) ? v : '');
-export const EVENTS_URL = url(process.env.EXPO_PUBLIC_EVENTS_CSV_URL);
-export const PLACES_URL = url(process.env.EXPO_PUBLIC_PLACES_CSV_URL);
-export const ADS_URL = url(process.env.EXPO_PUBLIC_ADS_CSV_URL);
+const RAW = 'https://raw.githubusercontent.com/Enrique0471/agenda-panama-app/main/datos/';
+
+// Un valor que no empieza con https:// o / (por ejemplo un texto PEGA_AQUI...) se ignora.
+const url = (v: string | undefined, fallback: string) => (v && /^(https:\/\/|\/)/.test(v) ? v : fallback);
+export const EVENTS_URL = url(process.env.EXPO_PUBLIC_EVENTS_CSV_URL, RAW + 'eventos.csv');
+export const PLACES_URL = url(process.env.EXPO_PUBLIC_PLACES_CSV_URL, RAW + 'lugares.csv');
+export const ADS_URL = url(process.env.EXPO_PUBLIC_ADS_CSV_URL, RAW + 'anuncios.csv');
 
 /** Correo que aparece en "Anúnciate aquí" y "Publica tu evento". */
 const mail = process.env.EXPO_PUBLIC_CONTACT_EMAIL ?? '';
 export const CONTACT_EMAIL = mail.includes('@') ? mail : 'anuncios@ejemplo.com';
+
+/** Página de la política de privacidad (GitHub Pages de la carpeta docs/). */
+export const PRIVACY_URL = url(process.env.EXPO_PUBLIC_PRIVACY_URL, 'https://enrique0471.github.io/agenda-panama-app/privacidad.html');
+
+/**
+ * Estadísticas anónimas (PostHog). Sin clave, la app no envía nada.
+ * Crea un proyecto gratis en posthog.com y copia su "Project API key" (empieza por phc_).
+ */
+export const POSTHOG_KEY = process.env.EXPO_PUBLIC_POSTHOG_KEY ?? '';
+export const POSTHOG_HOST = url(process.env.EXPO_PUBLIC_POSTHOG_HOST, 'https://us.i.posthog.com');
 
 /** Cada cuántas tarjetas de la agenda se muestra un banner publicitario. */
 export const AD_EVERY = 4;

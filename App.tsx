@@ -1,11 +1,12 @@
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AppState, FlatList, Modal, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View,
+  AppState, type ListViewToken, FlatList, Modal, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AdBanner, Btn, Chip, EventCard, mapsUrl, open, Tag } from './src/components/ui';
-import { AD_EVERY, CONTACT_EMAIL } from './src/config';
+import { AD_EVERY, CONTACT_EMAIL, PRIVACY_URL } from './src/config';
+import { flushNow, track, trackViewOnce } from './src/lib/analytics';
 import { CATS, pick, STR, ZONES } from './src/i18n';
 import { activeAds, bundled, loadCached, loadFavs, loadLang, refresh, remoteConfigured, saveFavs, saveLang } from './src/lib/data';
 import { parseDay, rangeFor, todayLocal, type When } from './src/lib/dates';
@@ -61,11 +62,32 @@ function Main() {
     const sub = AppState.addEventListener('change', st => {
       const u = contentRef.current.updatedAt;
       if (st === 'active' && (!u || Date.now() - u > STALE_MS)) doRefresh();
+      if (st === 'background') flushNow();
     });
     return () => sub.remove();
   }, [doRefresh]);
 
+  const evProps = (e: EventItem) => ({ event_id: e.id, title: e.title, featured: e.featured });
+  const openDetail = (e: EventItem) => {
+    setDetail(e);
+    track('event_open', evProps(e));
+    if (e.featured) track('featured_open', evProps(e));
+  };
+  // Vistas reales: solo cuenta lo que aparece en pantalla, una vez por sesión.
+  const onViewable = useRef(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
+    for (const v of viewableItems) {
+      const r = v.item as Row;
+      if (r.ad) trackViewOnce('ad_view', r.ad.id, { ad_id: r.ad.id, advertiser: r.ad.advertiser });
+      else if (r.ev?.featured) trackViewOnce('featured_view', r.ev.id, { event_id: r.ev.id, title: r.ev.title });
+    }
+  }).current;
+  const viewConfig = useRef({ itemVisiblePercentThreshold: 60, minimumViewTime: 800 }).current;
+
   const toggleFav = (id: string) => {
+    if (!favs.includes(id)) {
+      const e = content.events.find(x => x.id === id);
+      if (e) track('event_save', evProps(e));
+    }
     const next = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
     setFavs(next);
     saveFavs(next);
@@ -150,6 +172,7 @@ function Main() {
       <Pressable onPress={() => open(`mailto:${CONTACT_EMAIL}?subject=Evento`)}><Text style={st.link}>{t.postEvent}</Text></Pressable>
       <Pressable onPress={() => open(`mailto:${CONTACT_EMAIL}?subject=Publicidad`)}><Text style={st.link}>{t.advertise}</Text></Pressable>
       <Text style={st.footT}>{CONTACT_EMAIL}</Text>
+      <Pressable onPress={() => open(PRIVACY_URL)}><Text style={st.footLink}>{t.privacy}</Text></Pressable>
     </View>
   );
 
@@ -194,13 +217,15 @@ function Main() {
         <FlatList
           data={rows}
           keyExtractor={r => r.k}
+          onViewableItemsChanged={onViewable}
+          viewabilityConfig={viewConfig}
           ListHeaderComponent={filters}
           ListFooterComponent={footer}
           contentContainerStyle={st.list}
           refreshControl={<RefreshControl refreshing={loading} onRefresh={doRefresh} />}
           ListEmptyComponent={<Text style={st.empty}>{tab === 'saved' ? t.emptySaved : t.empty}</Text>}
           renderItem={({ item: r }) =>
-            r.ev ? <EventCard e={r.ev} lang={lang} t={t} fav={favs.includes(r.ev.id)} onFav={() => toggleFav(r.ev!.id)} onOpen={() => setDetail(r.ev!)} />
+            r.ev ? <EventCard e={r.ev} lang={lang} t={t} fav={favs.includes(r.ev.id)} onFav={() => toggleFav(r.ev!.id)} onOpen={() => openDetail(r.ev!)} onDirections={() => track('directions', evProps(r.ev!))} />
               : <AdBanner ad={r.ad} lang={lang} t={t} contact={CONTACT_EMAIL} />}
         />
       )}
@@ -229,9 +254,9 @@ function Main() {
               {detail.desc ? <Text style={st.p}>{pick(lang, detail.desc, detail.descEn)}</Text> : null}
               <View style={st.tagsRow}>
                 <Btn label={favs.includes(detail.id) ? t.unsave : t.save} on={favs.includes(detail.id)} onPress={() => toggleFav(detail.id)} />
-                {detail.place && detail.place !== 'Nacional' ? <Btn label={t.directions} onPress={() => open(mapsUrl(detail.place))} /> : null}
-                {detail.url ? <Btn label={t.info} onPress={() => open(detail.url)} /> : null}
-                <Btn label={t.share} onPress={() => Share.share({ message: [pick(lang, detail.title, detail.titleEn), fmtRange(detail, t), detail.place, detail.url].filter(Boolean).join('\n') }).catch(() => {})} />
+                {detail.place && detail.place !== 'Nacional' ? <Btn label={t.directions} onPress={() => { track('directions', evProps(detail)); open(mapsUrl(detail.place)); }} /> : null}
+                {detail.url ? <Btn label={t.info} onPress={() => { track('more_info', evProps(detail)); open(detail.url); }} /> : null}
+                <Btn label={t.share} onPress={() => { track('share', evProps(detail)); Share.share({ message: [pick(lang, detail.title, detail.titleEn), fmtRange(detail, t), detail.place, detail.url].filter(Boolean).join('\n') }).catch(() => {}); }} />
               </View>
               <Text style={st.footT}>{t.check}</Text>
               <Btn label={t.close} onPress={() => setDetail(null)} />
@@ -269,6 +294,7 @@ const st = StyleSheet.create({
   p: { fontSize: 16, color: C.ink, lineHeight: 23 },
   footer: { paddingVertical: 24, gap: 10, alignItems: 'center' },
   footT: { fontSize: 13, color: C.mut, textAlign: 'center' },
+  footLink: { fontSize: 13, color: C.mut, textDecorationLine: 'underline', paddingVertical: 6 },
   link: { fontSize: 16, color: C.blue, fontWeight: '700', paddingVertical: 6 },
   tabs: { flexDirection: 'row', backgroundColor: C.white, borderTopWidth: 1, borderTopColor: C.line },
   tab: { flex: 1, alignItems: 'center', paddingBottom: 10, minHeight: 52 },
