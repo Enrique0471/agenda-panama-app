@@ -21,7 +21,8 @@
       "adaptiveIcon": {
         "backgroundColor": "#0a4fa3",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundImage": "./assets/android-icon-background.png"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -33,6 +34,14 @@
       "eas": {
         "projectId": "f898f906-ea6e-4226-87bc-79b4bfc9bcd7"
       }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/f898f906-ea6e-4226-87bc-79b4bfc9bcd7",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
     }
   }
 }

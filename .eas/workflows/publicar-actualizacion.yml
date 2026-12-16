@@ -1,0 +1,28 @@
+# Envía los cambios de diseño y funciones a los teléfonos sin hacer build (EAS Update).
+# Se ejecuta solo cuando se guarda en la rama main un cambio en el código o en las imágenes de la app.
+# Los cambios en datos/ (eventos, anuncios, fondos) no lo necesitan: la app los descarga de internet.
+name: Publicar actualización
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - App.tsx
+      - index.ts
+      - src/**
+      - assets/**
+
+jobs:
+  update_preview:
+    name: Actualizar versión de prueba (preview)
+    type: update
+    environment: preview
+    params:
+      channel: preview
+
+  update_production:
+    name: Actualizar versión de la tienda (production)
+    type: update
+    environment: production
+    params:
+      channel: production

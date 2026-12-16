@@ -33,7 +33,10 @@ export const PRIVACY_URL = url(process.env.EXPO_PUBLIC_PRIVACY_URL, 'https://enr
  * Estadísticas anónimas (PostHog). Sin clave, la app no envía nada.
  * Crea un proyecto gratis en posthog.com y copia su "Project API key" (empieza por phc_).
  */
-export const POSTHOG_KEY = process.env.EXPO_PUBLIC_POSTHOG_KEY ?? '';
+// Clave pública del proyecto de PostHog (no es secreta: va dentro de la app).
+// Está aquí también para que las actualizaciones por internet (EAS Update) la conserven.
+const PH_DEFAULT = 'phc_nvard3o8hGt6vZ3AHbETrgmqCtcUToH4G3WocCBipCnG';
+export const POSTHOG_KEY = process.env.EXPO_PUBLIC_POSTHOG_KEY || PH_DEFAULT;
 export const POSTHOG_HOST = url(process.env.EXPO_PUBLIC_POSTHOG_HOST, 'https://us.i.posthog.com');
 
 /** Cada cuántas tarjetas de la agenda se muestra un banner publicitario. */

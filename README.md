@@ -117,3 +117,13 @@ datos/                     agenda que leen los teléfonos + reglas + historial d
 docs/                      política de privacidad, página de soporte, textos de tiendas
 scripts/validar-datos.ts   validador de datos/ (npm run validar)
 ```
+
+## Actualizaciones por internet (sin build)
+
+La app usa **EAS Update**. Cada vez que se guarda en `main` un cambio en `App.tsx`, `src/` o `assets/`,
+el flujo `.eas/workflows/publicar-actualizacion.yml` lo publica en los canales `preview` y `production`.
+Los teléfonos lo descargan al abrir la app y lo muestran la siguiente vez que la abren.
+
+Sigue haciendo falta un **build nuevo** (y subir `version` en `app.json`) solo si cambia algo nativo:
+el ícono, el nombre, permisos, o se agrega un paquete con código nativo.
+Los cambios en `datos/` no necesitan ni build ni actualización.
