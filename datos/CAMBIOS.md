@@ -2,6 +2,21 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-16 · Actualización automática (prueba)
+
+**Agregados**
+- El Cascanueces – Ballet Nacional, Teatro Anayansi (21–22 dic, por confirmar) · [Panamá América](https://www.panamaamerica.com.pa/variedades/ministerio-de-cultura-anuncia-mas-de-50-actividades-para-celebrar-la-navidad-2026-1282776)
+- Fiesta de Año Nuevo con DJ, Casco Antiguo (2–3 ene, por confirmar) · [Panamá América](https://www.panamaamerica.com.pa/variedades/ministerio-de-cultura-anuncia-mas-de-50-actividades-para-celebrar-la-navidad-2026-1282776)
+- Feriado: Carnaval (6–9 feb 2027; martes 9 descanso obligatorio; por confirmar) · [Telemetro](https://www.telemetro.com/c6097777), [Panamá América](https://www.panamaamerica.com.pa/sociedad/habra-carnavales-en-2027-la-atp-deja-la-decision-en-manos-de-los-alcaldes-del-interior-tras-el-sismo-1281847)
+
+**Corregidos**
+- Día de Duelo Nacional (20 dic): cae domingo, el descanso pasa al lunes 21 · [Telemetro](https://www.telemetro.com/nacionales/panama-tendra-fin-semana-largo-por-que-sera-libre-el-lunes-21-diciembre-n6101376)
+- Navidad (25 dic): se agrega fuente · [Telemetro](https://www.telemetro.com/nacionales/feriados-diciembre-panama-conoce-los-dias-libres-n6100092)
+- Año Nuevo y Día de los Mártires (1 y 9 ene): se agrega fuente · [Telemetro](https://www.telemetro.com/c6097777)
+
+**Retirados**
+- Ninguno.
+
 ## 2026-12-16 · Primera carga
 
 **Agregados**
