@@ -27,6 +27,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "owner": "agendapanamas-team",
+    "extra": {
+      "eas": {
+        "projectId": "f898f906-ea6e-4226-87bc-79b4bfc9bcd7"
+      }
     }
   }
 }
