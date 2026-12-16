@@ -6,7 +6,7 @@
     "base": {
       "env": {
         "EXPO_PUBLIC_CONTACT_EMAIL": "enriquerivera@hotmail.com",
-        "EXPO_PUBLIC_POSTHOG_KEY": "PEGA_AQUI_TU_CLAVE_DE_POSTHOG_phc_"
+        "EXPO_PUBLIC_POSTHOG_KEY": "phc_nvard3o8hGt6vZ3AHbETrgmqCtcUToH4G3WocCBipCnG"
       }
     },
     "preview": {

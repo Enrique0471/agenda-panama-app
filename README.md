@@ -35,14 +35,9 @@ En unos minutos estarán en línea:
 
 Ya está configurado: enriquerivera@hotmail.com (en `eas.json`, la app, la política de privacidad y la página de soporte). Si quieres cambiarlo, pídeselo a Claude.
 
-### 4. Crear la cuenta de estadísticas (gratis)
+### 4. Estadísticas (PostHog)
 
-1. Regístrate en [posthog.com](https://posthog.com). El plan gratuito incluye 1 millón de eventos al mes.
-2. Crea un proyecto y copia su **Project API key** (empieza por `phc_`).
-3. Pégala en `eas.json`, en `EXPO_PUBLIC_POSTHOG_KEY`.
-4. Si elegiste la región de la Unión Europea, agrega además `"EXPO_PUBLIC_POSTHOG_HOST": "https://eu.i.posthog.com"`.
-
-Sin clave, la app funciona igual pero no envía estadísticas.
+Ya está configurado: proyecto en PostHog (región US) y su clave pública en `eas.json` (`EXPO_PUBLIC_POSTHOG_KEY`). Las estadísticas empiezan a llegar cuando la app compilada para las tiendas se usa en los teléfonos.
 
 ### 5. Cuentas de las tiendas y publicación
 
