@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AppState, type ListViewToken, FlatList, Modal, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View,
+  AppState, type ListViewToken, FlatList, ImageBackground, Modal, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AdBanner, Btn, Chip, EventCard, mapsUrl, open, Tag } from './src/components/ui';
@@ -179,7 +179,8 @@ function Main() {
   return (
     <SafeAreaView style={st.root} edges={['top', 'left', 'right']}>
       <StatusBar style="light" />
-      <View style={st.header}>
+      <ImageBackground source={require('./assets/header-skyline.jpg')} style={st.header} imageStyle={st.headerImg} resizeMode="cover">
+        <View style={st.headerTint} pointerEvents="none" />
         <View style={{ flex: 1 }}>
           <Text style={st.h1}>{t.title}</Text>
           <Text style={st.lead}>{status || t.lead}</Text>
@@ -191,7 +192,7 @@ function Main() {
             </Pressable>
           ))}
         </View>
-      </View>
+      </ImageBackground>
 
       {tab === 'places' ? (
         <FlatList
@@ -276,9 +277,12 @@ function fmtRange(e: EventItem, t: (typeof STR)['es']) {
 
 const st = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.blue },
-  header: { backgroundColor: C.blue, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 14, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  h1: { color: C.white, fontSize: 28, fontWeight: '800', lineHeight: 32 },
-  lead: { color: '#dbe7f7', fontSize: 14, marginTop: 4 },
+  // Encabezado con el skyline de la ciudad visto desde la Cinta Costera (assets/header-skyline.jpg)
+  header: { backgroundColor: C.blue, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 34, flexDirection: 'row', alignItems: 'flex-start', gap: 12, overflow: 'hidden' },
+  headerImg: { width: '100%', height: '100%' },
+  headerTint: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(8,30,80,0.25)' },
+  h1: { color: C.white, fontSize: 28, fontWeight: '800', lineHeight: 32, textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 8 },
+  lead: { color: '#ffffff', fontSize: 14, marginTop: 6, alignSelf: 'flex-start', backgroundColor: 'rgba(8,30,80,0.6)', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
   lang: { flexDirection: 'row', borderWidth: 1.5, borderColor: '#ffffff80', borderRadius: 999, overflow: 'hidden' },
   langB: { minHeight: 40, paddingHorizontal: 14, justifyContent: 'center' },
   langOn: { backgroundColor: C.white },
