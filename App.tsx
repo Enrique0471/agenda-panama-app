@@ -280,8 +280,8 @@ const st = StyleSheet.create({
   // Encabezado con el skyline de la ciudad visto desde la Cinta Costera (assets/header-skyline.jpg)
   header: { backgroundColor: C.blue, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 34, flexDirection: 'row', alignItems: 'flex-start', gap: 12, overflow: 'hidden' },
   headerImg: { width: '100%', height: '100%' },
-  headerTint: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(8,30,80,0.25)' },
-  h1: { color: C.white, fontSize: 28, fontWeight: '800', lineHeight: 32, textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 8 },
+  headerTint: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(8,40,100,0.32)' },
+  h1: { color: C.white, fontSize: 28, fontWeight: '800', lineHeight: 32, textShadowColor: 'rgba(0,20,60,0.85)', textShadowRadius: 10 },
   lead: { color: '#ffffff', fontSize: 14, marginTop: 6, alignSelf: 'flex-start', backgroundColor: 'rgba(8,30,80,0.6)', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
   lang: { flexDirection: 'row', borderWidth: 1.5, borderColor: '#ffffff80', borderRadius: 999, overflow: 'hidden' },
   langB: { minHeight: 40, paddingHorizontal: 14, justifyContent: 'center' },
