@@ -12,7 +12,7 @@ export const ZONES = [
 ];
 
 const es = {
-  title: 'Qué hacer en Panamá', lead: 'Eventos y lugares de la ciudad de Panamá',
+  title: 'Qué hacer en Panamá 🇵🇦', lead: 'Eventos y lugares de la ciudad de Panamá',
   search: 'Buscar actividad o lugar', agenda: 'Agenda', places: 'Lugares', saved: 'Guardados',
   all: 'Todo', today: 'Hoy', weekend: 'Fin de semana', week: '7 días', month: 'Este mes',
   free: 'Gratis', onlyFree: 'Solo gratis', allZones: 'Todas las zonas', allCats: 'Todas',
