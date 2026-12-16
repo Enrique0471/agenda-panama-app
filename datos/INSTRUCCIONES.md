@@ -37,4 +37,5 @@ Claude sigue estas reglas en cada actualización programada. Puedes editarlas en
 1. `npm run validar` debe terminar en `OK`.
 2. Se agrega una entrada al inicio de `datos/CAMBIOS.md` con la fecha y las listas de eventos agregados, corregidos y retirados, cada uno con su fuente.
 3. Commit en `main` con el mensaje `Agenda: actualización AAAA-MM-DD`, y push.
-- Ferias y festivales folclóricos del interior (zona `Otra`, categoría `cultura`): mantener el calendario anual; cuando se anuncie la fecha oficial de uno marcado `por_confirmar=si`, corregir fechas, poner enlace a la fuente y cambiarlo a `no`.
+- Ferias y festivales folclóricos del interior (zona `Provincias`, categoría `cultura`): mantener el calendario anual; cuando se anuncie la fecha oficial de uno marcado `por_confirmar=si`, corregir fechas, poner enlace a la fuente y cambiarlo a `no`.
+- Columna `fondo`: al agregar un evento, poner el fondo que mejor le quede de `datos/img/fondos/` (navidad, ano-nuevo, musica, electronica, jazz, ballet, bbq, feria, flores-cafe, pollera, diablicos, toro, religion, judia, carnaval, feriado, playa, cultura, gastronomia, naturaleza, familia, deporte, tour, otro). Si se deja vacía, se usa el de su categoría. Eventos del interior del país van en la zona `Provincias`.

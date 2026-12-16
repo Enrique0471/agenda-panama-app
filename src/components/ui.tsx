@@ -1,6 +1,7 @@
-import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, ImageBackground, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { CATS, pick, type Strings } from '../i18n';
 import { track } from '../lib/analytics';
+import { bgFor } from '../lib/data';
 import { parseDay, todayLocal } from '../lib/dates';
 import { C } from '../theme';
 import type { Ad, EventItem, Lang } from '../types';
@@ -45,12 +46,14 @@ export function EventCard({ e, lang, t, fav, onFav, onOpen, onDirections }: {
   const dateFg = e.featured ? C.ink : C.white;
   return (
     <Pressable onPress={onOpen} style={[s.card, e.featured && { borderColor: C.gold, borderWidth: 2 }]} accessibilityRole="button">
-      <View style={[s.date, { backgroundColor: dateBg }]}>
+      {/* Imagen de fondo según el evento; encima, velos de color para que el texto se lea siempre. */}
+      <ImageBackground source={{ uri: bgFor(e) }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
+      <View style={[s.date, { backgroundColor: dateBg + 'C7' }]}>
         <Text style={[s.dateS, { color: dateFg }]}>{top}</Text>
         <Text style={[s.dateB, { color: dateFg }]}>{show.getDate()}</Text>
         <Text style={[s.dateS, { color: dateFg }]}>{t.mons[show.getMonth()]}</Text>
       </View>
-      <View style={s.body}>
+      <View style={[s.body, s.veil]}>
         {e.image ? <Image source={{ uri: e.image }} style={s.img} resizeMode="cover" /> : null}
         <Text style={s.h3}>{pick(lang, e.title, e.titleEn)}</Text>
         <Text style={s.meta}>{[e.time, range, e.place].filter(Boolean).join(' · ')}</Text>
@@ -95,16 +98,17 @@ export const s = StyleSheet.create({
   chipT: { fontSize: 15, fontWeight: '500', color: C.ink },
   tag: { paddingHorizontal: 10, paddingVertical: 2, borderRadius: 999 },
   tagT: { fontSize: 13, fontWeight: '500' },
-  btn: { minHeight: 40, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1.5, borderColor: C.line, justifyContent: 'center' },
+  btn: { minHeight: 40, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1.5, borderColor: C.line, backgroundColor: 'rgba(255,255,255,0.92)', justifyContent: 'center' },
   btnT: { fontSize: 14, fontWeight: '600', color: C.ink },
-  card: { flexDirection: 'row', backgroundColor: C.white, borderWidth: 1, borderColor: C.line, borderRadius: 14, overflow: 'hidden', marginBottom: 14 },
+  card: { flexDirection: 'row', backgroundColor: C.soft, borderWidth: 1, borderColor: C.line, borderRadius: 14, overflow: 'hidden', marginBottom: 14 },
   date: { width: 74, alignItems: 'center', justifyContent: 'center', paddingVertical: 14, gap: 2 },
   dateB: { fontSize: 30, fontWeight: '800' },
   dateS: { fontSize: 13, fontWeight: '600', textAlign: 'center' },
   body: { flex: 1, padding: 14, gap: 6 },
+  veil: { backgroundColor: 'rgba(255,255,255,0.74)' },
   img: { width: '100%', height: 140, borderRadius: 8 },
-  h3: { fontSize: 19, fontWeight: '700', color: C.ink },
-  meta: { fontSize: 14, color: C.mut },
+  h3: { fontSize: 19, fontWeight: '800', color: C.ink, textShadowColor: 'rgba(255,255,255,0.9)', textShadowRadius: 6 },
+  meta: { fontSize: 14, color: '#2f3d52', fontWeight: '500' },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   acts: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
   ad: { backgroundColor: C.soft, borderRadius: 14, padding: 14, marginBottom: 14, gap: 8 },

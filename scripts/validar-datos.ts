@@ -2,7 +2,7 @@
  * Revisa datos/*.csv con el mismo lector que usa la app.
  * Uso: npm run validar      (termina con error si algo está mal)
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parseCSV } from '../src/lib/csv';
 import { toAd, toEvent, toPlace } from '../src/lib/data';
 import { CATS, ZONES } from '../src/i18n';
@@ -10,6 +10,8 @@ import { CATS, ZONES } from '../src/i18n';
 const errors: string[] = [];
 const warn: string[] = [];
 const read = (f: string) => parseCSV(readFileSync(new URL(`../datos/${f}`, import.meta.url), 'utf8'));
+for (const k of Object.keys(CATS))
+  if (!existsSync(new URL(`../datos/img/fondos/${k}.jpg`, import.meta.url))) errors.push(`falta el fondo de la categoría ${k}: datos/img/fondos/${k}.jpg`);
 const date = /^\d{4}-\d{2}-\d{2}$/;
 
 const EV_COLS = ['id', 'titulo', 'titulo_en', 'descripcion', 'descripcion_en', 'fecha_inicio', 'fecha_fin', 'hora', 'lugar', 'zona', 'categoria', 'gratis', 'precio', 'enlace', 'destacado', 'imagen', 'por_confirmar', 'publicado'];
@@ -31,6 +33,9 @@ ev.forEach((r, i) => {
   if (r.enlace && !r.enlace.startsWith('https://')) errors.push(`${line}: enlace debe empezar por https://`);
   if (r.imagen && !r.imagen.startsWith('https://')) errors.push(`${line}: imagen debe empezar por https://`);
   for (const c of ['gratis', 'destacado', 'por_confirmar', 'publicado']) if (r[c] && !/^(si|sí|no)$/i.test(r[c])) errors.push(`${line}: ${c} debe ser si o no`);
+  const fondo = (r.fondo ?? '').trim();
+  if (fondo && !/^https:\/\//.test(fondo) && !existsSync(new URL(`../datos/img/fondos/${fondo}.jpg`, import.meta.url)))
+    errors.push(`${line}: fondo "${fondo}" no existe en datos/img/fondos/`);
   if (r.categoria !== 'feriado' && r.categoria !== 'religion' && !r.enlace) warn.push(`${line}: sin enlace a la fuente`);
   if (!r.titulo_en) warn.push(`${line}: sin título en inglés`);
 });

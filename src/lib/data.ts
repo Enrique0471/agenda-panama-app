@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ADS_URL, EVENTS_URL, PLACES_URL } from '../config';
+import { ADS_URL, BG_BASE, EVENTS_URL, PLACES_URL } from '../config';
 import { SEED_ADS, SEED_EVENTS, SEED_PLACES } from '../data/seed';
 import { CATS } from '../i18n';
 import type { Ad, Category, Content, EventItem, Place } from '../types';
@@ -13,6 +13,14 @@ const cat = (v?: string): Category => {
   const k = (v ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') as Category;
   return k in CATS ? k : 'otro';
 };
+/** Columna fondo: URL https, o el nombre de una imagen de datos/img/fondos/ (sin .jpg). */
+const bgUrl = (v?: string) => {
+  const t = (v ?? '').trim();
+  if (!t) return undefined;
+  return https(t) ?? (/^[a-z0-9-]+$/i.test(t) ? `${BG_BASE}${t}.jpg` : undefined);
+};
+/** Fondo de una tarjeta: el de la fila, o el de su categoría. */
+export const bgFor = (e: EventItem) => e.bg ?? `${BG_BASE}${e.category}.jpg`;
 const day = (v?: string) => { const d = parseDay(v); return d ? isoDay(d) : ''; };
 
 /** Fila de la pestaña "eventos" → EventItem. Filas sin título o fecha, o con publicado=no, se ignoran. */
@@ -25,16 +33,16 @@ export function toEvent(r: Record<string, string>, i: number): EventItem | null 
     id: r.id || `e${i}`, title: r.titulo, titleEn: r.titulo_en || undefined,
     desc: r.descripcion || undefined, descEn: r.descripcion_en || undefined,
     start, end: end < start ? start : end, time: r.hora || undefined,
-    place: r.lugar || '', zone: r.zona || 'Otra', category: cat(r.categoria),
+    place: r.lugar || '', zone: r.zona || 'Toda la ciudad', category: cat(r.categoria),
     free: yes(r.gratis), price: r.precio || undefined, url: https(r.enlace),
-    featured: yes(r.destacado), image: https(r.imagen), tbc: yes(r.por_confirmar),
+    featured: yes(r.destacado), image: https(r.imagen), bg: bgUrl(r.fondo), tbc: yes(r.por_confirmar),
   };
 }
 export function toPlace(r: Record<string, string>, i: number): Place | null {
   if (!r.titulo) return null;
   return {
     id: r.id || `p${i}`, title: r.titulo, titleEn: r.titulo_en || undefined, desc: r.descripcion || undefined,
-    descEn: r.descripcion_en || undefined, zone: r.zona || 'Otra', category: cat(r.categoria), place: r.lugar || r.titulo,
+    descEn: r.descripcion_en || undefined, zone: r.zona || 'Toda la ciudad', category: cat(r.categoria), place: r.lugar || r.titulo,
   };
 }
 export function toAd(r: Record<string, string>, i: number): Ad | null {

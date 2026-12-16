@@ -8,7 +8,7 @@ export const CATS: Record<Category, [string, string]> = {
 
 export const ZONES = [
   'Toda la ciudad', 'Casco Antiguo', 'Cinta Costera', 'Calzada de Amador', 'Canal / Miraflores', 'Ancón',
-  'Panamá Viejo', 'Ciudad del Saber', 'Obarrio / Bella Vista', 'Costa del Este', 'San Francisco', 'Otra',
+  'Panamá Viejo', 'Ciudad del Saber', 'Obarrio / Bella Vista', 'Costa del Este', 'San Francisco', 'Provincias',
 ];
 
 const es = {

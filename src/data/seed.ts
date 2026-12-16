@@ -53,7 +53,7 @@ export const SEED_PLACES: Place[] = [
     'Museo de biodiversidad en el edificio diseñado por Frank Gehry.', 'Biodiversity museum in the Frank Gehry–designed building.'),
   p('viejo', 'cultura', 'Panamá Viejo', 'Panamá Viejo, sitio arqueológico', 'Panamá Viejo', 'Panamá Viejo ruins',
     'Ruinas de la primera ciudad de Panamá, con museo y la torre de la catedral.', 'Ruins of the original city, with a museum and the cathedral tower.'),
-  p('metropolitano', 'naturaleza', 'Otra', 'Parque Natural Metropolitano, Panamá', 'Parque Natural Metropolitano', 'Metropolitan Natural Park',
+  p('metropolitano', 'naturaleza', 'Toda la ciudad', 'Parque Natural Metropolitano, Panamá', 'Parque Natural Metropolitano', 'Metropolitan Natural Park',
     'Bosque tropical dentro de la ciudad, senderos y mirador.', 'Rainforest inside the city, with trails and a lookout.'),
   p('ancon', 'naturaleza', 'Ancón', 'Cerro Ancón, Panamá', 'Cerro Ancón', 'Ancon Hill',
     'Subida a pie hasta la gran bandera, con vista al Canal y a la ciudad.', 'Walk up to the giant flag for views of the Canal and the city.'),

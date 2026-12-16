@@ -21,6 +21,7 @@ export interface EventItem {
   url?: string;
   featured: boolean; // evento destacado (patrocinado)
   image?: string;
+  bg?: string; // imagen de fondo de la tarjeta (columna fondo)
   tbc?: boolean; // por confirmar
 }
 

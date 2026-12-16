@@ -40,3 +40,8 @@ Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 ## 2026-12-16 — Fiestas electrónicas
 - Nuevo: Tribal Gathering 2027 (5–22 mar, Playa Chiquita, Colón).
 - Actualizados: Panama Crossroads 2027 (cartel electrónico y boletos) y la fiesta de fin de año "La Doce" (DJ crossover).
+
+## 2026-12-16 — Fondos e imágenes
+- Columna nueva `fondo` en eventos.csv: nombre de una imagen de datos/img/fondos/ (sin .jpg) o una URL https. Vacía = fondo de su categoría.
+- 24 fondos temáticos en datos/img/fondos/.
+- Zona "Otra" renombrada a "Provincias" (eventos del interior).

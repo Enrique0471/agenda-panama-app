@@ -19,6 +19,9 @@ export const EVENTS_URL = url(process.env.EXPO_PUBLIC_EVENTS_CSV_URL, RAW + 'eve
 export const PLACES_URL = url(process.env.EXPO_PUBLIC_PLACES_CSV_URL, RAW + 'lugares.csv');
 export const ADS_URL = url(process.env.EXPO_PUBLIC_ADS_CSV_URL, RAW + 'anuncios.csv');
 
+/** Carpeta con las imágenes de fondo de las tarjetas (datos/img/fondos/<nombre>.jpg). */
+export const BG_BASE = url(process.env.EXPO_PUBLIC_BG_BASE_URL, RAW + 'img/fondos/');
+
 /** Correo que aparece en "Anúnciate aquí" y "Publica tu evento". */
 const mail = process.env.EXPO_PUBLIC_CONTACT_EMAIL ?? '';
 export const CONTACT_EMAIL = mail.includes('@') ? mail : 'enriquerivera@hotmail.com';
