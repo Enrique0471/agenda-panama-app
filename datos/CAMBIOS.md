@@ -13,6 +13,7 @@ Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 - Día de Duelo Nacional (20 dic): cae domingo, el descanso pasa al lunes 21 · [Telemetro](https://www.telemetro.com/nacionales/panama-tendra-fin-semana-largo-por-que-sera-libre-el-lunes-21-diciembre-n6101376)
 - Navidad (25 dic): se agrega fuente · [Telemetro](https://www.telemetro.com/nacionales/feriados-diciembre-panama-conoce-los-dias-libres-n6100092)
 - Año Nuevo y Día de los Mártires (1 y 9 ene): se agrega fuente · [Telemetro](https://www.telemetro.com/c6097777)
+- Festival Internacional Navideño City of Stars: termina el 30 dic (antes 31 ene), por indicación del dueño de la app; una nota de prensa da la programación del 29 nov al 30 dic.
 
 **Retirados**
 - Ninguno.
