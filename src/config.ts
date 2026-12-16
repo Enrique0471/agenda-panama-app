@@ -14,7 +14,7 @@
 const RAW = 'https://raw.githubusercontent.com/Enrique0471/agenda-panama-app/main/datos/';
 
 // Un valor que no empieza con https:// o / (por ejemplo un texto PEGA_AQUI...) se ignora.
-const url = (v: string | undefined, fallback: string) => (v && /^(https:\/\/|\/)/.test(v) ? v : fallback);
+const url = (v: string | undefined, fallback: string) => (v && /^(https:\/\/|\.?\/)/.test(v) ? v : fallback);
 export const EVENTS_URL = url(process.env.EXPO_PUBLIC_EVENTS_CSV_URL, RAW + 'eventos.csv');
 export const PLACES_URL = url(process.env.EXPO_PUBLIC_PLACES_CSV_URL, RAW + 'lugares.csv');
 export const ADS_URL = url(process.env.EXPO_PUBLIC_ADS_CSV_URL, RAW + 'anuncios.csv');
