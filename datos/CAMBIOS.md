@@ -36,3 +36,7 @@ Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 ## 2026-12-16 — Ferias, folclore y BBQ Fest
 - 19 ferias y festivales del interior para 2027 (Calendario Nacional de Ferias del MIDA, folclore: Mil Polleras, Mejorana, Manito, Toro Guapo, Corpus de La Villa, Santa Librada, Grito de La Villa) y BBQ Fest Panamá 2027 (23–24 ene, Costa Verde, La Chorrera).
 - Los que aún no tienen fecha oficial 2027 van con por_confirmar=si: hay que confirmarlos en las próximas actualizaciones.
+
+## 2026-12-16 — Fiestas electrónicas
+- Nuevo: Tribal Gathering 2027 (5–22 mar, Playa Chiquita, Colón).
+- Actualizados: Panama Crossroads 2027 (cartel electrónico y boletos) y la fiesta de fin de año "La Doce" (DJ crossover).
