@@ -140,7 +140,7 @@ function Main() {
   }, [content.places, cat, zone, q]);
 
   const status = offline ? t.offline : content.source === 'bundled' ? t.sample
-    : content.updatedAt ? `${t.updated}: ${new Date(content.updatedAt).toLocaleString(lang === 'es' ? 'es-PA' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' })}` : '';
+    : content.updatedAt ? `${t.updated}: ${fmtUpdated(new Date(content.updatedAt), t.mons, lang)}` : '';
 
   const whenOpts: [When, string][] = [['all', t.all], ['today', t.today], ['weekend', t.weekend], ['week', t.week], ['month', t.month]];
 
@@ -303,3 +303,12 @@ const st = StyleSheet.create({
   tagsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   dh: { fontSize: 28, fontWeight: '800', color: C.ink, lineHeight: 32 },
 });
+
+// Android no trae los formatos de fecha de Panamá: lo armamos a mano (16 dic 2026, 2:52 p. m.)
+function fmtUpdated(d: Date, mons: string[], lang: string) {
+  const h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0'), h12 = h % 12 || 12;
+  const ampm = lang === 'es' ? (h < 12 ? 'a. m.' : 'p. m.') : (h < 12 ? 'AM' : 'PM');
+  return lang === 'es'
+    ? `${d.getDate()} ${mons[d.getMonth()]} ${d.getFullYear()}, ${h12}:${m} ${ampm}`
+    : `${mons[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}, ${h12}:${m} ${ampm}`;
+}
