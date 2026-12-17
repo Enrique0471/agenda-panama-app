@@ -2,6 +2,17 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-17 · Conciertos, deportes, teatro y congresos (a pedido)
+
+**Agregados**
+- Luar La L (15 ene), Reik (30 ene), Silvestre Dangond (6 mar), Ricardo Montaner (8 abr): lugar por confirmar · [Revista EyN](https://www.revistaeyn.com/ocio/conciertos-2027-toda-la-agenda-para-centroamerica-con-don-omar-a-la-cabeza-HB32889358)
+- Quevedo, COS Sports Plaza (12 nov) · [La Estrella](https://www.laestrella.com.pa/vida-y-cultura/farandula/quevedo-confirma-su-primer-concierto-en-panama-para-noviembre-de-2027-LK27879112)
+- Panama Amateur Cup de golf (21–24 ene) · [APAGOLF](https://apagolf.com.pa/calendario-2027/)
+- Carrera Año Nuevo Chino (14 feb) · [Panama Runners](https://www.panamarunners.com/)
+- El Reto del Indio (12–13 mar, por confirmar) · [Finishers](https://www.finishers.com/es/d/america-del-norte/panama)
+- PAW Patrol en vivo, Teatro Anayansi (21 feb, por confirmar) · [Ticketplus](https://ticketpluspty.com/)
+- Maritime Week Americas (17–20 may, por confirmar) · [nTradeShows](https://www.ntradeshows.com/republic-of-panama/)
+
 ## 2026-12-16 · Actualización automática (prueba)
 
 **Agregados**
