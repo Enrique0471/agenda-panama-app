@@ -40,3 +40,8 @@ Claude sigue estas reglas en cada actualización programada. Puedes editarlas en
 - Ferias y festivales folclóricos del interior (zona `Provincias`, categoría `cultura`): mantener el calendario anual; cuando se anuncie la fecha oficial de uno marcado `por_confirmar=si`, corregir fechas, poner enlace a la fuente y cambiarlo a `no`.
 - Columna `fondo`: al agregar un evento, poner el fondo que mejor le quede de `datos/img/fondos/` (navidad, ano-nuevo, musica, electronica, congresos, carrera, jazz, ballet, bbq, feria, flores-cafe, pollera, diablicos, toro, religion, judia, carnaval, feriado, playa, cultura, gastronomia, naturaleza, familia, deporte, tour, otro). Si se deja vacía, se usa el de su categoría. Eventos del interior del país van en la zona `Provincias`.
 - Buscar también **conciertos** (Panatickets, eticket.pa, TVN, Prensa), **deportes** (maratones, triatlones), **gastronomía** (Panama Weeks) y **congresos y expos** (Panama Convention Center, Atlapa, CCIAP; categoría `congresos`).
+
+## Fotos reales de las imágenes de eventos
+- Algunas imágenes de `datos/img/fondos/` son fotos de Wikimedia Commons con licencia libre (CC0, dominio público, CC BY, CC BY-SA). Solo se usan fotos con esas licencias.
+- Al cambiar o agregar una foto: actualizar `datos/img/fondos/creditos.json` (título, autor, licencia, página) y ejecutar `python3 scripts/creditos.py` para regenerar `docs/creditos.html`.
+- Si se reemplaza una imagen, subir `BG_V` en `src/lib/data.ts` para que los teléfonos descarguen la nueva.

@@ -27,6 +27,7 @@ const mail = process.env.EXPO_PUBLIC_CONTACT_EMAIL ?? '';
 export const CONTACT_EMAIL = mail.includes('@') ? mail : 'enriquerivera@hotmail.com';
 
 /** Página de la política de privacidad (GitHub Pages de la carpeta docs/). */
+export const CREDITS_URL = 'https://enrique0471.github.io/agenda-panama-app/creditos.html';
 export const PRIVACY_URL = url(process.env.EXPO_PUBLIC_PRIVACY_URL, 'https://enrique0471.github.io/agenda-panama-app/privacidad.html');
 
 /**

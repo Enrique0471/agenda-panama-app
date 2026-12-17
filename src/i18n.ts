@@ -22,7 +22,7 @@ const es = {
   emptySaved: 'Aún no guardas nada. Toca "Guardar" en una actividad para verla aquí.',
   updated: 'Actualizado', offline: 'Sin conexión: mostrando la última copia guardada.',
   sample: 'Datos de ejemplo incluidos en la app.', advertise: 'Anúnciate aquí', postEvent: 'Publica tu evento',
-  contactUs: 'Escríbenos a', privacy: 'Política de privacidad', check: 'Horarios y lugares pueden cambiar: confirma con el organizador.',
+  contactUs: 'Escríbenos a', privacy: 'Política de privacidad', credits: 'Créditos de fotos', check: 'Horarios y lugares pueden cambiar: confirma con el organizador.',
   days: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'],
   mons: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
 };
@@ -37,7 +37,7 @@ const en: typeof es = {
   emptySaved: 'Nothing saved yet. Tap "Save" on an activity to see it here.',
   updated: 'Updated', offline: 'Offline: showing the last saved copy.',
   sample: 'Sample data bundled with the app.', advertise: 'Advertise here', postEvent: 'Post your event',
-  contactUs: 'Write to us at', privacy: 'Privacy policy', check: 'Times and places may change: check with the organizer.',
+  contactUs: 'Write to us at', privacy: 'Privacy policy', credits: 'Photo credits', check: 'Times and places may change: check with the organizer.',
   days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   mons: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 };

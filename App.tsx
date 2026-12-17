@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AdBanner, Btn, Chip, EventCard, mapsUrl, open, Tag } from './src/components/ui';
-import { AD_EVERY, CONTACT_EMAIL, PRIVACY_URL } from './src/config';
+import { AD_EVERY, CONTACT_EMAIL, CREDITS_URL, PRIVACY_URL } from './src/config';
 import { flushNow, track, trackViewOnce } from './src/lib/analytics';
 import { CATS, pick, STR, ZONES } from './src/i18n';
 import { activeAds, bundled, loadCached, loadFavs, loadLang, refresh, remoteConfigured, saveFavs, saveLang } from './src/lib/data';
@@ -173,6 +173,7 @@ function Main() {
       <Pressable onPress={() => open(`mailto:${CONTACT_EMAIL}?subject=Publicidad`)}><Text style={st.link}>{t.advertise}</Text></Pressable>
       <Text style={st.footT}>{CONTACT_EMAIL}</Text>
       <Pressable onPress={() => open(PRIVACY_URL)}><Text style={st.footLink}>{t.privacy}</Text></Pressable>
+      <Pressable onPress={() => open(CREDITS_URL)}><Text style={st.footLink}>{t.credits}</Text></Pressable>
     </View>
   );
 
