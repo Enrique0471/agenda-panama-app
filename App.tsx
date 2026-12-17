@@ -197,6 +197,7 @@ function Main() {
 
       {tab === 'places' ? (
         <FlatList
+          key="places" // listas distintas: evita reutilizar la misma con otras props (error de onViewableItemsChanged)
           data={places}
           keyExtractor={p => p.id}
           ListHeaderComponent={filters}
@@ -217,6 +218,7 @@ function Main() {
         />
       ) : (
         <FlatList
+          key="events"
           data={rows}
           keyExtractor={r => r.k}
           onViewableItemsChanged={onViewable}
