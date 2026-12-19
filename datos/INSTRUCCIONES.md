@@ -11,7 +11,7 @@ Claude sigue estas reglas en cada actualización programada. Puedes editarlas en
 
 ## Qué eventos entran
 
-1. Ocurren en la ciudad de Panamá o su área metropolitana, entre hoy y **6 semanas** adelante.
+1. Ocurren en **todo Panamá** (ciudad, área metropolitana y provincias; las provincias van en la zona `Provincias`), entre hoy y **12 meses** adelante. Lo de las próximas 6 semanas se revisa con más detalle (horas, lugares, precios).
 2. Tienen al menos **una fuente publicada** con la fecha del año correcto: Alcaldía de Panamá, Ministerio de Cultura, Autoridad de Turismo, Ciudad del Saber, Teatro Nacional, Ateneo, sitios oficiales de festivales o venta de boletos, y medios (La Prensa, La Estrella de Panamá, Telemetro, TVN, Panamá América). El enlace a la fuente va en `enlace`.
 3. Una nota de un año anterior **no sirve** como prueba de la fecha de este año, aunque el evento se repita cada año.
 4. Si la hora, el lugar exacto o la fecha no están confirmados, o si dos fuentes no coinciden, se usa la fuente oficial y se pone `por_confirmar = si`.
@@ -45,3 +45,12 @@ Claude sigue estas reglas en cada actualización programada. Puedes editarlas en
 - Algunas imágenes de `datos/img/fondos/` son fotos de Wikimedia Commons con licencia libre (CC0, dominio público, CC BY, CC BY-SA). Solo se usan fotos con esas licencias.
 - Al cambiar o agregar una foto: actualizar `datos/img/fondos/creditos.json` (título, autor, licencia, página) y ejecutar `python3 scripts/creditos.py` para regenerar `docs/creditos.html`.
 - Si se reemplaza una imagen, subir `BG_V` en `src/lib/data.ts` para que los teléfonos descarguen la nueva.
+
+## Meta: la agenda más completa de Panamá
+La app compite por ser la agenda más completa del país. En cada actualización, buscar en **todas** estas fuentes, no solo en las primeras que salgan:
+- **Boleterías:** eticket.pa, Panatickets, TicketPlusPTY, En La Taquilla, TikiTickets, Ticketle, Songkick y Bandsintown.
+- **Medios:** La Prensa (agenda "Vivir"), La Estrella, Telemetro, TVN, Panamá América, Revista EyN y Mi Diario.
+- **Oficiales:** Alcaldía de Panamá, MiCultura, Ministerio de Cultura, MIDA (calendario de ferias), ATP, Atlapa, Panama Convention Center, CCIAP, Teatro Nacional, Ballet Nacional y OSN.
+- **Redes sociales:** publicaciones de Instagram y Facebook que aparezcan en el buscador, de promotoras, municipios, teatros, bares, festivales y restaurantes.
+- **Categorías a cubrir:** conciertos, teatro, comedia, shows infantiles, festivales, ferias, desfiles, gastronomía (Panama Weeks), deportes (golf, carreras, triatlón, fútbol, béisbol), expos y congresos, cine, arte y museos, fiestas patronales, electrónica, actividades gratis y feriados.
+- Un evento visto solo en una boletería o agregador, o solo en redes, entra con `por_confirmar = si`.

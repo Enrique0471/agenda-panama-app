@@ -2,6 +2,22 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-19 · Investigación ampliada (a pedido)
+Agregados (19):
+- **Feriados 2027 (9):** Viernes Santo, Día del Trabajo, 3, 5, 10 y 28 de noviembre, Día de las Madres, Duelo Nacional y Navidad. Fuente: Telemetro.
+- **Desfile Navideño de San Miguelito, 19 dic.** Fuente: Telemetro.
+- **Fonseca en Río Hato, 26 dic (por confirmar).** Fuente: eticket.pa.
+- **Feria de la Sandía de Calobre, 22–24 ene.** Fuente: El Capital Financiero.
+- **Feria Nacional del Búfalo, Coclesito, 18–21 feb.** Fuente: Mi Diario.
+- **The Panama Championship (Korn Ferry Tour), 18–21 feb.** Fuente: PGA Tour.
+- **Midnight Generation, 4 mar (por confirmar).** Fuente: Ticketle.
+- **Hablando Huevadas, Teatro Anayansi, 26–28 abr.** Fuente: Panamá América.
+- **Jay Wheeler, 27 may (por confirmar).** Fuente: TicketNews.
+- **La Oreja de Van Gogh, Arena Roberto Durán, 24 jun.** Fuente: Panamá América.
+- **Feria Internacional del Mar, Bocas del Toro, 15–19 sep.** Fuente: El Capital Financiero.
+
+Reglas: la agenda ahora cubre todo el país y 12 meses adelante, con una lista ampliada de fuentes.
+
 ## 2026-12-17 · Conciertos, deportes, teatro y congresos (a pedido)
 
 **Agregados**
