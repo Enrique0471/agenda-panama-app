@@ -2,6 +2,9 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-21 · Evento enviado por Enrique
+- Agregado: **Uli Jon Roth – Total Inspiration**, 3 de febrero de 2027, a las 8:00 p. m., en el Ateneo de Ciudad del Saber. Fuente: publicación de Instagram de @ticketpluspty.
+
 ## 2026-12-19 · Investigación ampliada (a pedido)
 Agregados (19):
 - **Feriados 2027 (9):** Viernes Santo, Día del Trabajo, 3, 5, 10 y 28 de noviembre, Día de las Madres, Duelo Nacional y Navidad. Fuente: Telemetro.
