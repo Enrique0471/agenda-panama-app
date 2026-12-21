@@ -2,6 +2,10 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-21 · Conciertos de rock (a pedido)
+- **MONKEY: The Best of Peter Gabriel Live**, 21 de enero, Ateneo. Fuente: Mi Diario.
+- **We Are One Tour 2027** (Face to Face, Satanic Surfers y Pulley), 17 de abril, Aurora at SOHO. Fuente: TicketPlus.
+
 ## 2026-12-21 · Evento enviado por Enrique
 - Agregado: **Uli Jon Roth – Total Inspiration**, 3 de febrero de 2027, a las 8:00 p. m., en el Ateneo de Ciudad del Saber. Fuente: publicación de Instagram de @ticketpluspty.
 
