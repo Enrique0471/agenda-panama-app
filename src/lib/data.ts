@@ -20,7 +20,8 @@ const bgUrl = (v?: string) => {
   return https(t) ?? (/^[a-z0-9-]+$/i.test(t) ? `${BG_BASE}${t}.jpg${BG_V}` : undefined);
 };
 /** Fondo de una tarjeta: el de la fila, o el de su categoría. */
-const BG_V = '?v=4'; // súbelo si se reemplazan las imágenes, para que los teléfonos no usen la copia vieja
+const BG_V = '?v=5'; // súbelo si se reemplazan las imágenes, para que los teléfonos no usen la copia vieja
+export const placeImg = (p: Place) => p.image ?? `${BG_BASE}${p.category}.jpg${BG_V}`;
 export const bgFor = (e: EventItem) => e.bg ?? `${BG_BASE}${e.category}.jpg${BG_V}`;
 const day = (v?: string) => { const d = parseDay(v); return d ? isoDay(d) : ''; };
 
@@ -44,6 +45,7 @@ export function toPlace(r: Record<string, string>, i: number): Place | null {
   return {
     id: r.id || `p${i}`, title: r.titulo, titleEn: r.titulo_en || undefined, desc: r.descripcion || undefined,
     descEn: r.descripcion_en || undefined, zone: r.zona || 'Toda la ciudad', category: cat(r.categoria), place: r.lugar || r.titulo,
+    image: bgUrl(r.imagen),
   };
 }
 export function toAd(r: Record<string, string>, i: number): Ad | null {

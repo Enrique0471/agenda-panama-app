@@ -1,14 +1,14 @@
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AppState, type ListViewToken, FlatList, ImageBackground, Modal, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View,
+  AppState, type ListViewToken, FlatList, Image, ImageBackground, Modal, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AdBanner, Btn, Chip, EventCard, mapsUrl, open, Tag } from './src/components/ui';
 import { AD_EVERY, CONTACT_EMAIL, CREDITS_URL, PRIVACY_URL } from './src/config';
 import { flushNow, track, trackViewOnce } from './src/lib/analytics';
 import { CATS, pick, STR, ZONES } from './src/i18n';
-import { activeAds, bundled, loadCached, loadFavs, loadLang, refresh, remoteConfigured, saveFavs, saveLang } from './src/lib/data';
+import { activeAds, bundled, placeImg, loadCached, loadFavs, loadLang, refresh, remoteConfigured, saveFavs, saveLang } from './src/lib/data';
 import { parseDay, rangeFor, todayLocal, type When } from './src/lib/dates';
 import { C } from './src/theme';
 import type { Ad, Category, Content, EventItem, Lang } from './src/types';
@@ -207,12 +207,16 @@ function Main() {
           ListEmptyComponent={<Text style={st.empty}>{t.empty}</Text>}
           renderItem={({ item: p }) => (
             <View style={st.place}>
-              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-                <Tag label={CATS[p.category][lang === 'es' ? 0 : 1]} /><Text style={st.meta}>{p.zone}</Text>
+              <View style={st.placeImgBox}>
+                <Image source={{ uri: placeImg(p) }} style={st.placeImg} resizeMode="cover" accessibilityLabel={pick(lang, p.title, p.titleEn)} />
+                <View style={st.placeTag}><Text style={st.placeTagT}>{CATS[p.category][lang === 'es' ? 0 : 1]}</Text></View>
               </View>
-              <Text style={st.h3}>{pick(lang, p.title, p.titleEn)}</Text>
-              {p.desc ? <Text style={st.p}>{pick(lang, p.desc, p.descEn)}</Text> : null}
-              <View style={{ flexDirection: 'row' }}><Btn label={t.directions} onPress={() => open(mapsUrl(p.place))} /></View>
+              <View style={st.placeBody}>
+                <Text style={st.h3}>{pick(lang, p.title, p.titleEn)}</Text>
+                <Text style={st.meta}>📍 {p.zone}</Text>
+                {p.desc ? <Text style={st.p}>{pick(lang, p.desc, p.descEn)}</Text> : null}
+                <View style={{ flexDirection: 'row', marginTop: 4 }}><Btn label={t.directions} onPress={() => open(mapsUrl(p.place))} /></View>
+              </View>
             </View>
           )}
         />
@@ -295,7 +299,13 @@ const st = StyleSheet.create({
   search: { minHeight: 46, borderWidth: 1.5, borderColor: C.line, borderRadius: 10, paddingHorizontal: 14, fontSize: 16, color: C.ink, backgroundColor: C.white },
   chips: { paddingRight: 16 },
   empty: { textAlign: 'center', color: C.mut, padding: 32, borderWidth: 1.5, borderStyle: 'dashed', borderColor: C.line, borderRadius: 14 },
-  place: { backgroundColor: C.soft, borderRadius: 14, padding: 16, gap: 6, marginBottom: 14 },
+  place: { backgroundColor: C.white, borderRadius: 16, borderWidth: 1, borderColor: C.line, overflow: 'hidden', marginBottom: 16,
+    shadowColor: '#0d1b2e', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  placeImgBox: { width: '100%', aspectRatio: 16 / 9, backgroundColor: C.soft },
+  placeImg: { width: '100%', height: '100%' },
+  placeTag: { position: 'absolute', top: 12, left: 12, backgroundColor: 'rgba(255,255,255,0.94)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  placeTagT: { fontSize: 12, fontWeight: '700', color: C.deep, letterSpacing: 0.3 },
+  placeBody: { padding: 16, gap: 6 },
   h3: { fontSize: 19, fontWeight: '700', color: C.ink },
   meta: { fontSize: 14, color: C.mut },
   p: { fontSize: 16, color: C.ink, lineHeight: 23 },

@@ -34,6 +34,7 @@ export interface Place {
   zone: string;
   category: Category;
   place: string;
+  image?: string; // foto del lugar (columna imagen)
 }
 
 export interface Ad {
