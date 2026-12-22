@@ -48,7 +48,7 @@ Claude sigue estas reglas en cada actualización programada. Puedes editarlas en
 
 ## Meta: la agenda más completa de Panamá
 La app compite por ser la agenda más completa del país. En cada actualización, buscar en **todas** estas fuentes, no solo en las primeras que salgan:
-- **Boleterías:** eticket.pa, Panatickets, TicketPlusPTY, En La Taquilla, TikiTickets, Ticketle, Songkick y Bandsintown.
+- **Boleterías:** eticket.pa, Panatickets, TicketPlusPTY, En La Taquilla, TikiTickets, Ticketle, Songkick y Bandsintown, Eventbrite (https://www.eventbrite.com/d/panama--panam%C3%A1/all-events/).
 - **Medios:** La Prensa (agenda "Vivir"), La Estrella, Telemetro, TVN, Panamá América, Revista EyN y Mi Diario.
 - **Oficiales:** Alcaldía de Panamá, MiCultura, Ministerio de Cultura, MIDA (calendario de ferias), ATP, Atlapa, Panama Convention Center, CCIAP, Teatro Nacional, Ballet Nacional y OSN.
 - **Redes sociales:** publicaciones de Instagram y Facebook que aparezcan en el buscador, de promotoras, municipios, teatros, bares, festivales y restaurantes.
