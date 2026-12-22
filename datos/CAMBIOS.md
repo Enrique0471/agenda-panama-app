@@ -2,6 +2,11 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-22 — TicketPlus Panamá
+
+- Agregados 11: Rebeldía Tour Chitré, La Banda de Cheo, Rewind NYE, Rumba de Fin de Año, Voces de una noche de verano (El Valle), Madres en Cuarentena, KATSEYE tributo, Meat & Wine Feast, Overkill, Stage Panamá, NSQK.
+- Confirmados con sede, hora y precio: Luar La L, Reik, Midnight Generation, Jay Wheeler, Hablando Huevadas, Paw Patrol; hora corregida de Uli Jon Roth (9 p. m.).
+
 ## 2026-12-22 — Eventbrite
 
 - Agregados (por confirmar): Todo lo que no dije (Teatro Pacific, 26–28 feb), 12º Latin America Ports Forum (Hilton, 8–9 sep), Métele Mente 2027 (QLU, 16 oct).
