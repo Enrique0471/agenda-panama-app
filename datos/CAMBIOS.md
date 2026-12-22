@@ -2,6 +2,12 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-22 — Panatickets, En La Taquilla y Tiki
+
+- Agregados 14: MACRO 2027, Navidad Late Night Music, Atom by Eclipse, Leo Pérez, La Escena Xmas, BTS Karaoke, El Confesionario, Eclipse City NYE, Año Nuevo en Santa Catalina, Karina Torres, Coffee House, Entre Nos (DOPAMAX), Nación Kids, ABUK.
+- La Oreja de Van Gogh: enlace a Panatickets.
+- eticket.pa solo tiene Don Omar y Fonseca (ya estaban). Ticketle bloquea lectores automáticos.
+
 ## 2026-12-22 — TicketPlus Panamá
 
 - Agregados 11: Rebeldía Tour Chitré, La Banda de Cheo, Rewind NYE, Rumba de Fin de Año, Voces de una noche de verano (El Valle), Madres en Cuarentena, KATSEYE tributo, Meat & Wine Feast, Overkill, Stage Panamá, NSQK.
