@@ -5,6 +5,7 @@ Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 ## 2026-12-22 — Eventbrite
 
 - Agregados (por confirmar): Todo lo que no dije (Teatro Pacific, 26–28 feb), 12º Latin America Ports Forum (Hilton, 8–9 sep), Métele Mente 2027 (QLU, 16 oct).
+- Revisado el sitio de Eventbrite: Todo lo que no dije confirmado (27 feb, 8 p. m., desde US$49.87). Agregados: Fiesta Pre Año Nuevo con donación de juguetes (27 dic), Bohemia New Year’s Day (1 ene), Rock The Boat (6 mar), Banking Tech Summit (11 mar).
 
 ## 2026-12-21 · Conciertos de rock (a pedido)
 - **MONKEY: The Best of Peter Gabriel Live**, 21 de enero, Ateneo. Fuente: Mi Diario.
