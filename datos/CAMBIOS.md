@@ -2,6 +2,10 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-29 — Abril
+
+- Agregados: ferias de Natá, Colón, la Piña de Zanguengas y Changuinola.
+
 ## 2026-12-29 — Marzo y Semana Santa
 
 - Agregados: ferias de Santa Fe de Darién, Tolé y Chitra; Festival de la Cumbia Chorrerana (por confirmar); Semana Santa en el Casco Antiguo (por confirmar); La Burriquita en Penonomé.
