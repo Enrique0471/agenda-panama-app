@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AppState, type ListViewToken, FlatList, ImageBackground, Modal, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View,
 } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AdBanner, Btn, Chip, EventCard, mapsUrl, open, PlaceCard, Tag } from './src/components/ui';
 import { AD_EVERY, CONTACT_EMAIL, CREDITS_URL, PRIVACY_URL } from './src/config';
 import { flushNow, track, trackViewOnce } from './src/lib/analytics';
@@ -31,6 +31,7 @@ function Main() {
   const [loading, setLoading] = useState(false);
   const [offline, setOffline] = useState(false);
   const [favs, setFavs] = useState<string[]>([]);
+  const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>('agenda');
   const [when, setWhen] = useState<When>('all');
   const [cat, setCat] = useState<Category | ''>('');
@@ -176,12 +177,12 @@ function Main() {
   );
 
   return (
-    <SafeAreaView style={st.root} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={st.root} edges={['left', 'right']}>
       <StatusBar style="light" />
-      <ImageBackground source={require('./assets/header-skyline.jpg')} style={[st.header, tab === 'saved' && { paddingBottom: 22 }]} imageStyle={st.headerImg} resizeMode="cover">
+      <ImageBackground source={require('./assets/header-skyline.jpg')} style={[st.header, { paddingTop: 30 + insets.top }, tab === 'saved' && { paddingBottom: 22 }]} imageStyle={st.headerImg} resizeMode="cover">
         <View style={st.headerTint} pointerEvents="none" />
         <View style={st.headerFade} pointerEvents="none" />
-        <View style={st.lang}>
+        <View style={[st.lang, { top: 16 + insets.top }]}>
           {(['es', 'en'] as Lang[]).map(l => (
             <Pressable key={l} onPress={() => changeLang(l)} style={[st.langB, lang === l && st.langOn]} accessibilityRole="button" accessibilityState={{ selected: lang === l }}>
               <Text style={[st.langT, lang === l && { color: C.white }]}>{l.toUpperCase()}</Text>
