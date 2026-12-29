@@ -20,9 +20,9 @@ export function Chip({ label, on, onPress, red, icon }: { label: string; on: boo
   );
 }
 
-export function Tag({ label, kind }: { label: string; kind?: 'free' | 'now' | 'gold' }) {
-  const bg = kind === 'free' ? C.freeBg : kind === 'now' ? C.red : kind === 'gold' ? C.gold : C.soft;
-  const fg = kind === 'free' ? C.freeInk : kind === 'now' ? C.white : C.ink;
+export function Tag({ label, kind }: { label: string; kind?: 'free' | 'now' | 'gold' | 'tbc' }) {
+  const bg = kind === 'free' ? C.freeBg : kind === 'now' ? C.red : kind === 'gold' ? C.gold : kind === 'tbc' ? '#fdf0dc' : C.soft;
+  const fg = kind === 'free' ? C.freeInk : kind === 'now' ? C.white : kind === 'tbc' ? '#8a4b00' : C.ink;
   return <View style={[s.tag, { backgroundColor: bg }]}><Text style={[s.tagT, { color: fg }]}>{label}</Text></View>;
 }
 
@@ -43,33 +43,41 @@ export function EventCard({ e, lang, t, fav, onFav, onOpen, onDirections }: {
   const show = ongoing ? today : s0;
   const top = ongoing && multi ? t.ongoing : t.days[show.getDay()];
   const range = multi ? `${s0.getDate()} ${t.mons[s0.getMonth()]} – ${s1.getDate()} ${t.mons[s1.getMonth()]}` : '';
-  const dateBg = e.featured ? C.gold : e.category === 'feriado' ? C.blue : C.red;
-  const dateFg = e.featured ? C.ink : C.white;
+  const badgeBg = e.featured ? C.gold : ongoing ? C.red : 'rgba(8,28,64,0.82)';
+  const badgeFg = e.featured ? C.ink : C.white;
+  const canGo = !!e.place && e.place !== 'Nacional';
   return (
     <Pressable onPress={onOpen} style={[s.card, e.featured && { borderColor: C.gold, borderWidth: 2 }]} accessibilityRole="button">
-      <View style={[s.date, { backgroundColor: dateBg }]}>
-        <Text style={[s.dateS, { color: dateFg }]}>{top}</Text>
-        <Text style={[s.dateB, { color: dateFg }]}>{show.getDate()}</Text>
-        <Text style={[s.dateS, { color: dateFg }]}>{t.mons[show.getMonth()]}</Text>
+      {/* Foto del evento a la izquierda, con la fecha encima. */}
+      <View style={s.pic}>
+        <Image source={{ uri: e.image ?? bgFor(e) }} style={s.picImg} resizeMode="cover" accessibilityIgnoresInvertColors />
+        <View style={[s.badge, { backgroundColor: badgeBg }]}>
+          <Text style={[s.badgeS, { color: badgeFg }]}>{top}</Text>
+          <Text style={[s.badgeB, { color: badgeFg }]}>{show.getDate()}</Text>
+          <Text style={[s.badgeS, { color: badgeFg }]}>{t.mons[show.getMonth()]}</Text>
+        </View>
       </View>
       <View style={s.body}>
-        {e.image ? <Image source={{ uri: e.image }} style={s.img} resizeMode="cover" /> : null}
-        <Text style={s.h3}>{pick(lang, e.title, e.titleEn)}</Text>
-        <Text style={s.meta}>{[e.time, range, e.place].filter(Boolean).join(' · ')}</Text>
+        <View style={s.titleRow}>
+          <Text style={s.h3}>{pick(lang, e.title, e.titleEn)}</Text>
+          <Pressable onPress={onFav} hitSlop={10} accessibilityRole="button" accessibilityLabel={fav ? t.unsave : t.save} accessibilityState={{ selected: fav }}>
+            <Text style={[s.heart, { color: fav ? C.red : C.deep }]}>{fav ? '♥' : '♡'}</Text>
+          </Pressable>
+        </View>
+        <Text style={s.meta}>🕒 {[e.time, range, e.place].filter(Boolean).join(' · ')}</Text>
         <View style={s.tags}>
           {e.featured ? <Tag label={t.featured} kind="gold" /> : null}
           {ongoing ? <Tag label={t.now} kind="now" /> : null}
           <Tag label={CATS[e.category][lang === 'es' ? 0 : 1]} />
           {e.free ? <Tag label={t.free} kind="free" /> : e.price ? <Tag label={e.price} /> : null}
-          {e.tbc ? <Tag label={t.tbc} /> : null}
+          {e.tbc ? <Tag label={t.tbc} kind="tbc" /> : null}
         </View>
-        <View style={s.acts}>
-          <Btn label={fav ? t.unsave : t.save} on={fav} onPress={onFav} />
-          {e.place && e.place !== 'Nacional' ? <Btn label={t.directions} onPress={() => { onDirections?.(); open(mapsUrl(e.place)); }} /> : null}
-        </View>
+        {canGo ? (
+          <Pressable onPress={() => { onDirections?.(); open(mapsUrl(e.place)); }} style={s.go} accessibilityRole="button" accessibilityLabel={t.directions}>
+            <Text style={s.goT}>📍 {t.directions} →</Text>
+          </Pressable>
+        ) : null}
       </View>
-      {/* Imagen del evento a la derecha, nítida, para reconocerlo de un vistazo. */}
-      <Image source={{ uri: bgFor(e) }} style={s.thumb} resizeMode="cover" accessibilityIgnoresInvertColors />
     </Pressable>
   );
 }
@@ -103,17 +111,22 @@ export const s = StyleSheet.create({
   tagT: { fontSize: 13, fontWeight: '500' },
   btn: { minHeight: 38, paddingHorizontal: 9, borderRadius: 8, borderWidth: 1.5, borderColor: C.line, backgroundColor: 'rgba(255,255,255,0.92)', justifyContent: 'center' },
   btnT: { fontSize: 13.5, fontWeight: '600', color: C.ink },
-  card: { flexDirection: 'row', backgroundColor: C.white, borderWidth: 1, borderColor: C.line, borderRadius: 14, overflow: 'hidden', marginBottom: 14 },
-  date: { width: 64, alignItems: 'center', justifyContent: 'center', paddingVertical: 14, gap: 2 },
-  dateB: { fontSize: 30, fontWeight: '800' },
-  dateS: { fontSize: 13, fontWeight: '600', textAlign: 'center' },
-  body: { flex: 1, paddingVertical: 12, paddingHorizontal: 12, gap: 6 },
-  thumb: { width: 84, alignSelf: 'stretch', backgroundColor: C.soft },
-  img: { width: '100%', height: 140, borderRadius: 8 },
-  h3: { fontSize: 19, fontWeight: '800', color: C.ink },
-  meta: { fontSize: 14, color: '#2f3d52', fontWeight: '500' },
+  card: { flexDirection: 'row', backgroundColor: C.white, borderWidth: 1, borderColor: '#e6ebf3', borderRadius: 18, overflow: 'hidden', marginBottom: 14,
+    shadowColor: '#0d1b2e', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  pic: { width: 128, minHeight: 150, alignSelf: 'stretch', backgroundColor: C.soft },
+  picImg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  badge: { position: 'absolute', top: 10, left: 10, minWidth: 52, paddingVertical: 6, paddingHorizontal: 6, borderRadius: 12, alignItems: 'center',
+    borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)' },
+  badgeB: { fontSize: 24, fontWeight: '800', lineHeight: 27 },
+  badgeS: { fontSize: 12, fontWeight: '700', textAlign: 'center' },
+  body: { flex: 1, paddingVertical: 12, paddingHorizontal: 14, gap: 7 },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  heart: { fontSize: 28, lineHeight: 28, marginTop: -2 },
+  h3: { flex: 1, fontSize: 18, fontWeight: '800', color: C.ink, lineHeight: 23 },
+  meta: { fontSize: 14, color: '#2f3d52', fontWeight: '500', lineHeight: 20 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  acts: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
+  go: { alignSelf: 'flex-end', backgroundColor: C.deep, borderRadius: 999, paddingHorizontal: 16, minHeight: 40, justifyContent: 'center', marginTop: 2 },
+  goT: { color: C.white, fontSize: 14, fontWeight: '700' },
   ad: { backgroundColor: C.soft, borderRadius: 14, padding: 14, marginBottom: 14, gap: 8 },
   house: { borderWidth: 1.5, borderColor: C.blue, borderStyle: 'dashed', alignItems: 'center' },
   houseT: { fontSize: 18, fontWeight: '800', color: C.blue },
