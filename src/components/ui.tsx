@@ -1,10 +1,10 @@
 import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
-import { CATS, pick, type Strings } from '../i18n';
+import { CAT_ICON, CATS, pick, type Strings } from '../i18n';
 import { track } from '../lib/analytics';
-import { bgFor } from '../lib/data';
+import { bgFor, placeImg } from '../lib/data';
 import { parseDay, todayLocal } from '../lib/dates';
 import { C } from '../theme';
-import type { Ad, EventItem, Lang } from '../types';
+import type { Ad, EventItem, Lang, Place } from '../types';
 
 export const mapsUrl = (place: string) =>
   'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place + ', Panamá');
@@ -82,6 +82,30 @@ export function EventCard({ e, lang, t, fav, onFav, onOpen, onDirections }: {
   );
 }
 
+/** Tarjeta de un lugar: mismo estilo que la de eventos (foto a la izquierda con la categoría encima). */
+export function PlaceCard({ p, lang, t }: { p: Place; lang: Lang; t: Strings }) {
+  const title = pick(lang, p.title, p.titleEn);
+  return (
+    <View style={s.card}>
+      <View style={s.pic}>
+        <Image source={{ uri: placeImg(p) }} style={s.picImg} resizeMode="cover" accessibilityLabel={title} />
+        <View style={[s.badge, s.catBadge]}>
+          <Text style={s.catI}>{CAT_ICON[p.category]}</Text>
+          <Text style={[s.badgeS, { color: C.white }]} numberOfLines={1}>{CATS[p.category][lang === 'es' ? 0 : 1]}</Text>
+        </View>
+      </View>
+      <View style={s.body}>
+        <Text style={s.h3}>{title}</Text>
+        <Text style={s.meta}>📍 {p.zone}</Text>
+        {p.desc ? <Text style={s.desc} numberOfLines={4}>{pick(lang, p.desc, p.descEn)}</Text> : null}
+        <Pressable onPress={() => { track('directions', { place_id: p.id }); open(mapsUrl(p.place)); }} style={s.go} accessibilityRole="button" accessibilityLabel={`${t.directions}: ${title}`}>
+          <Text style={s.goT}>📍 {t.directions} →</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
 /** Banner de un anunciante, o "Anúnciate aquí" si no hay anuncios vigentes. */
 export function AdBanner({ ad, lang, t, contact }: { ad?: Ad; lang: Lang; t: Strings; contact: string }) {
   if (!ad) {
@@ -119,6 +143,9 @@ export const s = StyleSheet.create({
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)' },
   badgeB: { fontSize: 24, fontWeight: '800', lineHeight: 27 },
   badgeS: { fontSize: 12, fontWeight: '700', textAlign: 'center' },
+  catBadge: { backgroundColor: 'rgba(8,28,64,0.82)', maxWidth: 108, paddingHorizontal: 8, gap: 1 },
+  catI: { fontSize: 18 },
+  desc: { fontSize: 14, color: C.ink, lineHeight: 20 },
   body: { flex: 1, paddingVertical: 12, paddingHorizontal: 14, gap: 7 },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   heart: { fontSize: 28, lineHeight: 28, marginTop: -2 },
