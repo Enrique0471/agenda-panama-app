@@ -2,6 +2,10 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-29 — Carnaval y febrero
+
+- Agregados: Carnaval de Las Tablas, La Villa, Penonomé y Chitré (6–9 feb), Feria de El Copé (25 feb–1 mar).
+
 ## 2026-12-29 — Más eventos de enero
 
 - Agregados: We Wish You a Happy New Year (TG Lab, 1 ene), Cine Picnic 2027 (Costa del Este, mediados de enero, por confirmar), The Business Exchange (16 ene), Festival de Ideas CAF (26 ene, gratis), Hello Stars (24 abr).
