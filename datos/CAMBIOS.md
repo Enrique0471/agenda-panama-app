@@ -2,6 +2,10 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-29 — Marzo y Semana Santa
+
+- Agregados: ferias de Santa Fe de Darién, Tolé y Chitra; Festival de la Cumbia Chorrerana (por confirmar); Semana Santa en el Casco Antiguo (por confirmar); La Burriquita en Penonomé.
+
 ## 2026-12-29 — Carnaval y febrero
 
 - Agregados: Carnaval de Las Tablas, La Villa, Penonomé y Chitré (6–9 feb), Feria de El Copé (25 feb–1 mar).
