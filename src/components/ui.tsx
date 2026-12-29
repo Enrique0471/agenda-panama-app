@@ -10,11 +10,12 @@ export const mapsUrl = (place: string) =>
   'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place + ', Panamá');
 export const open = (url?: string) => { if (url) Linking.openURL(url).catch(() => {}); };
 
-export function Chip({ label, on, onPress, red }: { label: string; on: boolean; onPress: () => void; red?: boolean }) {
+export function Chip({ label, on, onPress, red, icon }: { label: string; on: boolean; onPress: () => void; red?: boolean; icon?: string }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }}
-      style={[s.chip, on && { backgroundColor: red ? C.red : C.blue, borderColor: red ? C.red : C.blue }]}>
-      <Text style={[s.chipT, on && { color: C.white }]}>{label}</Text>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={label}
+      style={[s.chip, on && { backgroundColor: red ? C.red : C.deep, borderColor: red ? C.red : C.deep }]}>
+      {icon ? <Text style={s.chipI}>{icon}</Text> : null}
+      <Text style={[s.chipT, on && { color: C.white, fontWeight: '700' }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -94,8 +95,10 @@ export function AdBanner({ ad, lang, t, contact }: { ad?: Ad; lang: Lang; t: Str
 }
 
 export const s = StyleSheet.create({
-  chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, borderColor: C.line, backgroundColor: C.white, justifyContent: 'center', marginRight: 8 },
-  chipT: { fontSize: 15, fontWeight: '500', color: C.ink },
+  chip: { minHeight: 42, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, borderColor: C.line, backgroundColor: C.white, flexDirection: 'row', alignItems: 'center', gap: 6, marginRight: 8,
+    shadowColor: '#0d1b2e', shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  chipI: { fontSize: 15 },
+  chipT: { fontSize: 15, fontWeight: '600', color: C.ink },
   tag: { paddingHorizontal: 10, paddingVertical: 2, borderRadius: 999 },
   tagT: { fontSize: 13, fontWeight: '500' },
   btn: { minHeight: 38, paddingHorizontal: 9, borderRadius: 8, borderWidth: 1.5, borderColor: C.line, backgroundColor: 'rgba(255,255,255,0.92)', justifyContent: 'center' },

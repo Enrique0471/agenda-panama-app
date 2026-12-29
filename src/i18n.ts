@@ -6,13 +6,19 @@ export const CATS: Record<Category, [string, string]> = {
   deporte: ['Deporte', 'Sports'], tour: ['Tours', 'Tours'], feriado: ['Feriado', 'Holiday'], religion: ['Religión', 'Religion'], congresos: ['Congresos y expos', 'Conventions & expos'], otro: ['Otro', 'Other'],
 };
 
+/** Ícono de cada categoría en los filtros. */
+export const CAT_ICON: Record<Category, string> = {
+  navidad: '🎄', cultura: '🎭', musica: '🎵', gastronomia: '🍴', naturaleza: '🌿', familia: '👨‍👩‍👧', deporte: '⚽',
+  tour: '🧭', feriado: '🇵🇦', religion: '⛪', congresos: '🎤', otro: '✨',
+};
+
 export const ZONES = [
   'Toda la ciudad', 'Casco Antiguo', 'Cinta Costera', 'Calzada de Amador', 'Canal / Miraflores', 'Ancón',
   'Panamá Viejo', 'Ciudad del Saber', 'Obarrio / Bella Vista', 'Costa del Este', 'San Francisco', 'Provincias',
 ];
 
 const es = {
-  title: 'Qué hacer en Panamá 🇵🇦', lead: 'Eventos y lugares de la ciudad de Panamá',
+  title: 'Qué hacer en Panamá 🇵🇦', titleA: 'Qué hacer en', titleB: 'Panamá', lead: 'Eventos y lugares de la ciudad de Panamá',
   search: 'Buscar actividad o lugar', agenda: 'Agenda', places: 'Lugares', saved: 'Guardados',
   all: 'Todo', today: 'Hoy', weekend: 'Fin de semana', week: '7 días', month: 'Este mes',
   free: 'Gratis', onlyFree: 'Solo gratis', allZones: 'Todas las zonas', allCats: 'Todas',
@@ -27,7 +33,7 @@ const es = {
   mons: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
 };
 const en: typeof es = {
-  title: 'Things to do in Panama 🇵🇦', lead: 'Events and places in Panama City',
+  title: 'Things to do in Panama 🇵🇦', titleA: 'Things to do in', titleB: 'Panama', lead: 'Events and places in Panama City',
   search: 'Search activity or place', agenda: 'Agenda', places: 'Places', saved: 'Saved',
   all: 'All', today: 'Today', weekend: 'Weekend', week: '7 days', month: 'This month',
   free: 'Free', onlyFree: 'Free only', allZones: 'All areas', allCats: 'All',
