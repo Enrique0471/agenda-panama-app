@@ -101,6 +101,14 @@ En PostHog, crea un gráfico ("Insight") del evento `ad_view` (vistas) y otro de
 - **Para revisar:** consulta `datos/CAMBIOS.md` o el historial de commits del repositorio. Si algo no te gusta, edita el archivo en GitHub o pídeselo a Claude.
 - **Para cambiar las reglas:** edita `datos/INSTRUCCIONES.md`.
 
+### Segunda opinión de ChatGPT
+
+`npm run revisar` le pide a ChatGPT que busque en la web los eventos de las próximas 6 semanas (60 como máximo) y verifique fechas, lugares, precios y textos. Escribe sus sugerencias en `datos/REVISION-CHATGPT.md`; **nunca cambia la agenda**. Claude comprueba cada sugerencia antes de aplicarla.
+
+- **Clave:** crea una en platform.openai.com. La API se paga aparte de ChatGPT Plus. Guárdala como secreto de red para `api.openai.com` en el entorno de Claude Code, o en tu computadora como variable `OPENAI_API_KEY`. No la pongas en el repositorio ni en el chat.
+- **Ver qué revisaría, sin gastar:** `npm run revisar -- --simular`
+- **Opciones:** `--dias 60`, `--limite 100`, `--ids jazz-2027`, `--modelo <nombre>`.
+
 Si editas los datos a mano, ejecuta `npm run validar` para comprobar que no haya errores.
 
 ## Estructura del proyecto
@@ -116,6 +124,7 @@ src/i18n.ts                textos en español e inglés, categorías y zonas
 datos/                     agenda que leen los teléfonos + reglas + historial de cambios
 docs/                      política de privacidad, página de soporte, textos de tiendas
 scripts/validar-datos.ts   validador de datos/ (npm run validar)
+scripts/revisar-chatgpt.ts segunda opinión de ChatGPT (npm run revisar)
 ```
 
 ## Actualizaciones por internet (sin build)

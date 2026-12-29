@@ -25,6 +25,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "validar": "tsx scripts/validar-datos.ts",
+    "revisar": "tsx scripts/revisar-chatgpt.ts",
     "typecheck": "tsc --noEmit"
   },
   "private": true
