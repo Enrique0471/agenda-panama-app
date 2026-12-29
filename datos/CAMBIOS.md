@@ -2,6 +2,11 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-29 — Más eventos de enero
+
+- Agregados: We Wish You a Happy New Year (TG Lab, 1 ene), Cine Picnic 2027 (Costa del Este, mediados de enero, por confirmar), The Business Exchange (16 ene), Festival de Ideas CAF (26 ene, gratis), Hello Stars (24 abr).
+- Panama Jazz Festival: programa con Paquito D’Rivera, Danilo Pérez y Bass Extremes.
+
 ## 2026-12-22 — Panatickets, En La Taquilla y Tiki
 
 - Agregados 14: MACRO 2027, Navidad Late Night Music, Atom by Eclipse, Leo Pérez, La Escena Xmas, BTS Karaoke, El Confesionario, Eclipse City NYE, Año Nuevo en Santa Catalina, Karina Torres, Coffee House, Entre Nos (DOPAMAX), Nación Kids, ABUK.
