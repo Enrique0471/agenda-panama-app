@@ -2,6 +2,10 @@
 
 Cada actualización (automática o manual) deja aquí qué cambió y por qué.
 
+## 2026-12-29 — Mayo
+
+- Agregado: Congreso de la Asociación de Historiadores del Caribe (23–27 may, Museo del Canal).
+
 ## 2026-12-29 — Abril
 
 - Agregados: ferias de Natá, Colón, la Piña de Zanguengas y Changuinola.
